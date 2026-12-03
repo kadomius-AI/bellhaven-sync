@@ -25,6 +25,7 @@ jobs:
       # static checks: links, assets, secrets, external hosts (no browser, under 1 s)
       - run: python scripts/check_site.py site
       - run: pip install "playwright==1.49.*" && python -m playwright install --with-deps chromium
+        continue-on-error: true
       # browser checks: overflow at 1366/390 px, reduced motion, JS errors, axe-core
       # (axe-core 4.10.2 is downloaded from cdn.jsdelivr.net by check_site.py)
       - run: python scripts/check_site.py site --browser --json site-qa.json
