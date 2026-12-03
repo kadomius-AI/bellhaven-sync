@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset=utf-8><title>Bellhaven review (read-only demo)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f5f8;color:#1d2330}
+header{background:#1d2330;color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center}
+header a{color:#cfd6e4;text-decoration:none;font-weight:600}header a.brand{color:#fff;font-size:17px}header a:hover{color:#fff}
+main{padding:20px 24px;max-width:1300px;margin:0 auto}table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border-bottom:1px solid #e3e6ea;padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#eef0f3;font-weight:600}th a{color:inherit}tr.row:hover{background:#f7f9ff}
+.badge{padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
+.hi{background:#d4f5dd;color:#11602b}.mid{background:#fff0c2;color:#7a5a00}.lo{background:#fbd5d5;color:#8a1c1c}
+.st-pending{background:#e3e8ff;color:#2a3a8c}.st-applied{background:#d4f5dd;color:#11602b}.st-failed{background:#fbd5d5;color:#8a1c1c}
+.st-rejected,.st-superseded{background:#e6e6e6;color:#555}.st-approved{background:#fff0c2;color:#7a5a00}
+.k-fix{background:#dbeafe;color:#1e40af}.k-chow{background:#fde68a;color:#78350f}.k-dup{background:#ede9fe;color:#5b21b6}
+.k-new{background:#d1fae5;color:#065f46}.k-stale{background:#e5e7eb;color:#374151}.k-rev{background:#ffedd5;color:#9a3412}
+.k-par{background:#fee2e2;color:#991b1b}.k-ok{background:#f0fdf4;color:#166534}.k-unknown{background:#eee;color:#333}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:14px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}.diff{background:#fff4c4}.same{color:#888}.old{color:#8a1c1c;text-decoration:line-through}.new{color:#11602b;font-weight:600}
+pre{background:#f0f2f5;padding:8px;overflow:auto;font-size:12px;border-radius:4px}
+.sop{background:#fff7e6;border-left:4px solid #e0a000;padding:8px 12px}.err{background:#fde2e2;border-left:4px solid #c22}
+.ok{border-left:4px solid #1a7f37}.flash{background:#e3f2ff;padding:10px 14px;margin-bottom:12px;border-radius:6px}
+button{padding:7px 14px;cursor:pointer;border-radius:5px;border:1px solid #c8ccd4;background:#fff;font-weight:600}
+.approve{background:#1a7f37;color:#fff;border:0}.reject{background:#b42318;color:#fff;border:0}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:10px 16px;min-width:110px}
+.tile .n{font-size:24px;font-weight:700}.tile .l{font-size:12px;color:#5b6475;text-transform:uppercase;letter-spacing:.04em}
+.chips a{display:inline-block;margin:0 6px 6px 0;text-decoration:none;color:inherit}.chips a.sel .badge{outline:2px solid #1d2330}
+.muted{color:#5b6475;font-size:13px}kbd{background:#eef0f3;border:1px solid #c8ccd4;border-radius:3px;padding:0 5px;font-size:12px}
+.check{font-weight:700}.yes{color:#11602b}.no{color:#8a1c1c}.branch{font-size:16px;font-weight:700;margin:6px 0}
+ol.steps li{margin-bottom:8px}input,textarea{font:inherit;padding:5px;border:1px solid #c8ccd4;border-radius:4px;width:100%;margin:4px 0}
+.nav{display:flex;justify-content:space-between;align-items:center}</style></head><body><div style="background:#fff4c4;border-bottom:1px solid #e0c060;padding:10px 24px;font-size:14px"><b>Read-only demo on fake data &mdash; approvals are disabled.</b> Generated from the bundled practice dataset (devserver seed), not the live CRM. <a href="../index.html">&larr; Back to the project page</a></div>
+<header><a class=brand href="index.html">Bellhaven CRM reconciliation</a><a href="index.html">Queue</a><a href="history.html">Audit history</a></header><main>
+
+
+
+
+<div class=nav><p><a href="index.html">&larr; queue</a></p><p class=muted>
+
+ &nbsp; <kbd>j</kbd> <a href="proposal-0112bad043703f5c.html" id=next>next pending &rarr;</a>
+</p></div>
+<h2>#a0d0d2d2062f4804 <span class="badge k-stale" title="CRM account no longer on the website">Stale</span> <span class="badge st-rejected">rejected</span>
+<span class="badge mid">confidence 70%</span></h2>
+<p>Location <b>-</b> &middot; Account <b>ACC-2041</b>
+ &middot; <span>Open in CRM browser</span></p>
+<div class=card><b>Summary:</b> &#39;Bellhaven of Lima&#39; (ACC-2041) under Bellhaven but not on website -&gt; Inactive</div>
+
+<div class="card ok"><h3>Result: <span class="badge st-rejected">rejected</span></h3>
+<p><b>Rejected: Demo: still listed under a new brand; check before closing.</b></p><p>Reviewer note: Demo: still listed under a new brand; check before closing.</p>
+<p>Decided by <b>demo-reviewer</b> at 2026-12-03T19:16:00+00:00</p>
+
+<details><summary>Raw result JSON</summary><pre>{
+  "reject_reason": "Demo: still listed under a new brand; check before closing."
+}</pre></details></div>
+
+<div class=card><h3>What will change (as proposed)</h3>
+<p><b>Account ACC-2041 — Bellhaven of Lima</b> <span>open in CRM</span></p>
+<table><tr><th>Field</th><th>Before (CRM now)</th><th>After</th></tr>
+<tr class="diff"><td>note</td><td class="old"></td><td class="new">Not listed on Bellhaven website during reconciliation; verify closure/sale. Parent left unchanged.</td></tr><tr class="diff"><td>status</td><td class="old">Active</td><td class="new">Inactive</td></tr></table>
+</div>
+
+
+
+
+<div class=cols><div class=card><h3>Evidence and reasoning</h3>
+<ul><li>under parent ACC-1000 = &#39;Bellhaven Senior Living&#39; but no website location scored &gt;= 0.72</li><li>no revenue/AR so marked Inactive</li><li>parent left unchanged</li></ul>
+
+<b>Field diffs (website vs CRM)</b><table><tr><th>Field</th><th>Website</th><th>CRM</th></tr>
+<tr><td colspan=3 class=muted>No diffs listed.</td></tr></table></div>
+<div class=card><h3>Revenue / AR</h3><table><tr><td>crm.lifetime_revenue</td><td>$0.00</td></tr><tr><td>crm.outstanding_ar</td><td>$0.00</td></tr></table></div></div>
+
+<div class=cols><div class=card><h3>Website record</h3>
+<table><tr><td class=muted>none</td></tr></table>
+</div><div class=card><h3>CRM record</h3>
+<table><tr class=""><td>chow_current_account</td><td>None</td></tr><tr class=""><td>city</td><td>Lima</td></tr><tr class=""><td>duplicate_of_account</td><td>None</td></tr><tr class=""><td>id</td><td>ACC-2041</td></tr><tr class=""><td>lifetime_revenue</td><td>0</td></tr><tr class=""><td>name</td><td>Bellhaven of Lima</td></tr><tr class=""><td>note</td><td></td></tr><tr class=""><td>outstanding_ar</td><td>0</td></tr><tr class=""><td>parent_id</td><td>ACC-1000</td></tr><tr class=""><td>phone</td><td></td></tr><tr class=""><td>state</td><td>OH</td></tr><tr class=""><td>status</td><td>Active</td></tr><tr class=""><td>street</td><td>77 Elm St</td></tr><tr class=""><td>website</td><td></td></tr><tr class=""><td>zip</td><td>45801</td></tr></table>
+</div></div>
+
+<div class=card><h3>Steps that run on approve (1)</h3>
+<ol class=steps><li>Update account ACC-2041: status → Inactive — [update] PATCH /accounts/ACC-2041<details><summary class=muted>JSON body</summary><pre>{
+  &#34;note&#34;: &#34;Not listed on Bellhaven website during reconciliation; verify closure/sale. Parent left unchanged.&#34;,
+  &#34;status&#34;: &#34;Inactive&#34;
+}</pre></details></li></ol></div>
+
+
+<script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var g=function(i){var el=document.getElementById(i);if(el)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script></main></body></html>

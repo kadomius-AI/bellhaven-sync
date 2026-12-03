@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset=utf-8><title>Bellhaven review (read-only demo)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f5f8;color:#1d2330}
+header{background:#1d2330;color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center}
+header a{color:#cfd6e4;text-decoration:none;font-weight:600}header a.brand{color:#fff;font-size:17px}header a:hover{color:#fff}
+main{padding:20px 24px;max-width:1300px;margin:0 auto}table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border-bottom:1px solid #e3e6ea;padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#eef0f3;font-weight:600}th a{color:inherit}tr.row:hover{background:#f7f9ff}
+.badge{padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
+.hi{background:#d4f5dd;color:#11602b}.mid{background:#fff0c2;color:#7a5a00}.lo{background:#fbd5d5;color:#8a1c1c}
+.st-pending{background:#e3e8ff;color:#2a3a8c}.st-applied{background:#d4f5dd;color:#11602b}.st-failed{background:#fbd5d5;color:#8a1c1c}
+.st-rejected,.st-superseded{background:#e6e6e6;color:#555}.st-approved{background:#fff0c2;color:#7a5a00}
+.k-fix{background:#dbeafe;color:#1e40af}.k-chow{background:#fde68a;color:#78350f}.k-dup{background:#ede9fe;color:#5b21b6}
+.k-new{background:#d1fae5;color:#065f46}.k-stale{background:#e5e7eb;color:#374151}.k-rev{background:#ffedd5;color:#9a3412}
+.k-par{background:#fee2e2;color:#991b1b}.k-ok{background:#f0fdf4;color:#166534}.k-unknown{background:#eee;color:#333}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:14px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}.diff{background:#fff4c4}.same{color:#888}.old{color:#8a1c1c;text-decoration:line-through}.new{color:#11602b;font-weight:600}
+pre{background:#f0f2f5;padding:8px;overflow:auto;font-size:12px;border-radius:4px}
+.sop{background:#fff7e6;border-left:4px solid #e0a000;padding:8px 12px}.err{background:#fde2e2;border-left:4px solid #c22}
+.ok{border-left:4px solid #1a7f37}.flash{background:#e3f2ff;padding:10px 14px;margin-bottom:12px;border-radius:6px}
+button{padding:7px 14px;cursor:pointer;border-radius:5px;border:1px solid #c8ccd4;background:#fff;font-weight:600}
+.approve{background:#1a7f37;color:#fff;border:0}.reject{background:#b42318;color:#fff;border:0}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:10px 16px;min-width:110px}
+.tile .n{font-size:24px;font-weight:700}.tile .l{font-size:12px;color:#5b6475;text-transform:uppercase;letter-spacing:.04em}
+.chips a{display:inline-block;margin:0 6px 6px 0;text-decoration:none;color:inherit}.chips a.sel .badge{outline:2px solid #1d2330}
+.muted{color:#5b6475;font-size:13px}kbd{background:#eef0f3;border:1px solid #c8ccd4;border-radius:3px;padding:0 5px;font-size:12px}
+.check{font-weight:700}.yes{color:#11602b}.no{color:#8a1c1c}.branch{font-size:16px;font-weight:700;margin:6px 0}
+ol.steps li{margin-bottom:8px}input,textarea{font:inherit;padding:5px;border:1px solid #c8ccd4;border-radius:4px;width:100%;margin:4px 0}
+.nav{display:flex;justify-content:space-between;align-items:center}</style></head><body><div style="background:#fff4c4;border-bottom:1px solid #e0c060;padding:10px 24px;font-size:14px"><b>Read-only demo on fake data &mdash; approvals are disabled.</b> Generated from the bundled practice dataset (devserver seed), not the live CRM. <a href="../index.html">&larr; Back to the project page</a></div>
+<header><a class=brand href="index.html">Bellhaven CRM reconciliation</a><a href="index.html">Queue</a><a href="history.html">Audit history</a></header><main>
+
+
+
+
+<div class=tiles>
+<div class=tile><div class=n>14</div><div class=l>proposals</div></div>
+<a  style="text-decoration:none;color:inherit"><div class=tile><div class=n>5</div><div class=l><span class="badge st-pending">pending</span></div></div></a><a  style="text-decoration:none;color:inherit"><div class=tile><div class=n>8</div><div class=l><span class="badge st-applied">applied</span></div></div></a><a  style="text-decoration:none;color:inherit"><div class=tile><div class=n>1</div><div class=l><span class="badge st-rejected">rejected</span></div></div></a>
+<div class=tile><div class=l>last pipeline run</div><div><b>2026-12-03T19:16:00+00:00</b></div><div class=muted>status ok</div></div>
+</div>
+<div class="chips">Kind:
+<a  class="sel"><span class="badge k-unknown">all</span></a>
+<a class="chip " ><span class="badge k-dup" title="Several CRM accounts for one location">Duplicate</span> duplicate: <b>2</b></a><a class="chip " ><span class="badge k-fix" title="CRM fields are out of date vs. the website">Field fix</span> field_fix: <b>3</b></a><a class="chip " ><span class="badge k-rev" title="Low-confidence match, flag for a human">Needs review</span> needs_review: <b>1</b></a><a class="chip " ><span class="badge k-new" title="Website location missing from the CRM">New account</span> new_account: <b>2</b></a><a class="chip " ><span class="badge k-par" title="More than one Bellhaven parent candidate">Parent conflict</span> parent_conflict: <b>1</b></a><a class="chip " ><span class="badge k-chow" title="Account sits under the wrong parent">Re-parent / CHOW</span> reparent: <b>3</b></a><a class="chip " ><span class="badge k-stale" title="CRM account no longer on the website">Stale</span> stale: <b>2</b></a></div>
+
+<table><tr><th>ID</th><th><a >Kind</a></th><th>Location</th><th>Account</th><th>Summary</th><th><a >Confidence</a></th><th>Status</th><th>Created</th></tr>
+<tr class=row><td><a href="proposal-0112bad043703f5c.html">#0112bad043703f5c</a></td><td><span class="badge k-new" title="Website location missing from the CRM">New account</span></td><td>bellhaven zanesville|43701</td><td></td>
+<td>New location &#39;Bellhaven of Zanesville&#39; (Zanesville, OH) not matched in CRM; create under parent ACC-1000</td><td><span class="badge mid">60%</span></td><td><span class="badge st-pending">pending</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-03ac4031c10b945a.html">#03ac4031c10b945a</a></td><td><span class="badge k-dup" title="Several CRM accounts for one location">Duplicate</span></td><td>bellhaven akron|44303</td><td>ACC-2033</td>
+<td>2 CRM accounts for &#39;Bellhaven of Akron&#39;: keep ACC-2033, retire ACC-2032</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-090e86da5305830f.html">#090e86da5305830f</a></td><td><span class="badge k-chow" title="Account sits under the wrong parent">Re-parent / CHOW</span></td><td>bellhaven mentor|44060</td><td>ACC-2022</td>
+<td>&#39;Bellhaven of Mentor&#39; (ACC-2022) has parent ACC-1003, should be ACC-1000</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-1f7e4302d48b0e1c.html">#1f7e4302d48b0e1c</a></td><td><span class="badge k-fix" title="CRM fields are out of date vs. the website">Field fix</span></td><td>bellhaven shores erie|16505</td><td>ACC-2010</td>
+<td>Update ACC-2010 name to match website (&#39;Bellhaven Shores of Erie&#39;)</td><td><span class="badge hi">92%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-2a14ab97d9b3cc8f.html">#2a14ab97d9b3cc8f</a></td><td><span class="badge k-fix" title="CRM fields are out of date vs. the website">Field fix</span></td><td>bellhaven kent|44240</td><td>ACC-2012</td>
+<td>Update ACC-2012 zip to match website (&#39;Bellhaven of Kent&#39;)</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-3f7f069133fd1a75.html">#3f7f069133fd1a75</a></td><td><span class="badge k-dup" title="Several CRM accounts for one location">Duplicate</span></td><td>bellhaven dublin|43016</td><td>ACC-2030</td>
+<td>2 CRM accounts for &#39;Bellhaven of Dublin&#39;: keep ACC-2030, retire ACC-2031</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-56ef0d06018dce4f.html">#56ef0d06018dce4f</a></td><td><span class="badge k-chow" title="Account sits under the wrong parent">Re-parent / CHOW</span></td><td>bellhaven chesterton|46304</td><td>ACC-2021</td>
+<td>&#39;Evergreen of Chesterton&#39; (ACC-2021) has parent ACC-1002, should be ACC-1000</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-a0d0d2d2062f4804.html">#a0d0d2d2062f4804</a></td><td><span class="badge k-stale" title="CRM account no longer on the website">Stale</span></td><td></td><td>ACC-2041</td>
+<td>&#39;Bellhaven of Lima&#39; (ACC-2041) under Bellhaven but not on website -&gt; Inactive</td><td><span class="badge mid">70%</span></td><td><span class="badge st-rejected">rejected</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-aa88f36362fe9cc2.html">#aa88f36362fe9cc2</a></td><td><span class="badge k-stale" title="CRM account no longer on the website">Stale</span></td><td></td><td>ACC-2040</td>
+<td>&#39;Bellhaven of Ashland&#39; (ACC-2040) under Bellhaven but not on website -&gt; Needs Review</td><td><span class="badge mid">70%</span></td><td><span class="badge st-pending">pending</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-b89e4a0bbde2bd58.html">#b89e4a0bbde2bd58</a></td><td><span class="badge k-new" title="Website location missing from the CRM">New account</span></td><td>bellhaven westerville|43081</td><td></td>
+<td>New location &#39;Bellhaven of Westerville&#39; (Westerville, OH) not matched in CRM; create under parent ACC-1000</td><td><span class="badge hi">85%</span></td><td><span class="badge st-pending">pending</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-c2c12876f1628daa.html">#c2c12876f1628daa</a></td><td><span class="badge k-par" title="More than one Bellhaven parent candidate">Parent conflict</span></td><td></td><td>ACC-1001</td>
+<td>Multiple Bellhaven parent candidates; using ACC-1000, flag ACC-1001 for review</td><td><span class="badge lo">50%</span></td><td><span class="badge st-pending">pending</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-d5965ad36088b350.html">#d5965ad36088b350</a></td><td><span class="badge k-fix" title="CRM fields are out of date vs. the website">Field fix</span></td><td>bellhaven granville|43023</td><td>ACC-2011</td>
+<td>Update ACC-2011 address to match website (&#39;Bellhaven of Granville&#39;)</td><td><span class="badge mid">80%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-ea29839a8e0eba64.html">#ea29839a8e0eba64</a></td><td><span class="badge k-chow" title="Account sits under the wrong parent">Re-parent / CHOW</span></td><td>amberly manor|44236</td><td>ACC-2020</td>
+<td>&#39;Amberly Manor&#39; (ACC-2020) has parent ACC-1002, should be ACC-1000 — CHOW: create new account</td><td><span class="badge hi">95%</span></td><td><span class="badge st-applied">applied</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+<tr class=row><td><a href="proposal-f920d858572964d4.html">#f920d858572964d4</a></td><td><span class="badge k-rev" title="Low-confidence match, flag for a human">Needs review</span></td><td>bellhaven zanesville|43701</td><td>ACC-2050</td>
+<td>Low-confidence match &#39;Bellhaven of Zanesville&#39; ~ ACC-2050 &#39;Zanesville Care Center&#39; (0.594)</td><td><span class="badge lo">59%</span></td><td><span class="badge st-pending">pending</span></td><td class=muted>2026-12-03T19:16:00+00:00</td></tr>
+</table></main></body></html>

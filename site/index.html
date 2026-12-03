@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellhaven CRM reconciliation</title>
+<meta name="description" content="A daily pipeline that reconciles a CRM against a public locations site, with human approval before any write.">
+<style>
+:root{--ink:#1d2330;--mut:#5b6475;--line:#e3e6ea;--bg:#f6f7f9;--acc:#1a7f37;--warn:#e0a000}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--ink);color:#fff;padding:64px 0 48px}
+header.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+header.hero p{color:#cfd6e4;font-size:18px;max-width:680px;margin:0 0 26px}
+.btns a{display:inline-block;padding:10px 18px;border-radius:6px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn1{background:#fff;color:var(--ink)}.btn2{border:1px solid #6b7488;color:#fff}
+.btn1:hover{background:#e8ebf1}.btn2:hover{border-color:#fff}
+nav.toc{border-bottom:1px solid var(--line);background:var(--bg);font-size:14px;position:sticky;top:0;z-index:2}
+nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{color:var(--mut);text-decoration:none}nav.toc a:hover{color:var(--ink)}
+section{padding:40px 0 8px}
+h2{font-size:24px;margin:0 0 12px}h3{font-size:17px;margin:22px 0 6px}
+p,li{font-size:16px}a{color:#1f4fbf}
+code{background:#eef0f3;padding:1px 5px;border-radius:3px;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{background:#fff7e6;border-left:4px solid var(--warn);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
+.card h3{margin-top:0}
+.diagram{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg);overflow-x:auto}
+pre.mermaid{margin:0;background:none;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Bellhaven CRM reconciliation</h1>
+<p>A daily pipeline that compares a senior-living operator's public locations site with its CRM and proposes fixes. Each fix comes with evidence. A person approves it before anything is written.</p>
+<div class="btns">
+<a class="btn1" href="demo/index.html">Open the read-only demo</a>
+<a class="btn2" href="https://github.com/kadomius-AI/bellhaven-sync">View on GitHub</a>
+</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+<a href="#problem">Problem</a><a href="#how">How it works</a><a href="#matching">Matching</a><a href="#kinds">Classification</a>
+<a href="#chow">CHOW</a><a href="#safety">Safety</a><a href="#ai">AI use</a><a href="#next">Next</a>
+</div></nav>
+
+<main class="wrap">
+<div class="note">The demo and every example on this page come from the <b>bundled practice dataset</b> (a fake site and CRM in <code>devserver/</code>). They are not results from the live CRM.</div>
+
+<section id="problem">
+<h2>Problem</h2>
+<p>Bellhaven's public locations site is the source of truth. The CRM has drifted from it: communities have been renamed and moved, some have duplicates or the wrong parent, some have closed, and there is a decoy parent account. Fixing this by hand is slow, and silent automated fixes are risky, because billing depends on some of these accounts.</p>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<p>The pipeline scrapes the site, takes a read-only snapshot of the CRM, and writes <b>proposals</b> with evidence to SQLite. A reviewer approves or rejects each one in a small Flask app. Only approved items reach the CRM, and they all go through one executor. The pipeline itself never writes to the CRM.</p>
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  S[scraper<br/>public site] --> P[pipeline<br/>daily, CRM read-only]
+  C[crm_client<br/>GET /accounts] --> P
+  P -->|guards| M[matcher<br/>normalize, score,<br/>1:1 assign, dupes,<br/>decoy parent, CHOW]
+  M -->|proposals + evidence| D[(SQLite state.db)]
+  D --> A[review app]
+  A -->|approve| E[executor<br/>re-checks CHOW live]
+  A -->|reject + reason| D
+  E -->|create / update only| CRM[(CRM)]
+  E -->|applied / failed + step log| D
+</pre></div>
+</section>
+
+<section id="matching">
+<h2>Matching approach</h2>
+<p>Addresses are normalized: case, punctuation and suffix abbreviations are made consistent, and suites are removed. ZIPs are cut to 5 digits and phones to 10. Brand and filler words are removed from names, so a rebrand does not break a match.</p>
+<table>
+<tr><th>Signal</th><th>Weight</th></tr>
+<tr><td>Address</td><td>0.45</td></tr><tr><td>Name</td><td>0.25</td></tr><tr><td>ZIP</td><td>0.20</td></tr>
+<tr><td>Phone</td><td>0.05</td></tr><tr><td>Location URL</td><td>0.05</td></tr>
+</table>
+<ul>
+<li><b>Floors:</b> same address and ZIP scores at least 0.9. A phone or URL match scores at least 0.75.</li>
+<li><b>Re-numbered streets:</b> a different street number halves the address score. If the brand-normalized name, city and ZIP are all the same, the pair still matches (0.8) and becomes an address <code>field_fix</code>, not a new account.</li>
+<li><b>Thresholds:</b> 0.72 or above is a match. From 0.50 to 0.72 is ambiguous: the location gets a <code>new_account</code> proposal, the candidate is flagged <code>Needs Review</code>, and the reviewer decides.</li>
+<li><b>Assignment</b> is one-to-one and greedy, best score first, so one account can't match two locations. A strong extra account whose best location is already taken joins a <b>duplicate group</b>.</li>
+<li><b>Parent:</b> the top-level account with Bellhaven in its name and the most children. Any other candidate is a <b>decoy</b> and gets a <code>parent_conflict</code> proposal. If no parent is found, the run stops.</li>
+</ul>
+</section>
+
+<section id="kinds">
+<h2>Classification</h2>
+<table>
+<tr><th>Kind</th><th>CRM actions</th><th>Why</th></tr>
+<tr><td><code>field_fix</code></td><td>Update name, street, city, state, ZIP, and add a note</td><td>Matched, but the data is outdated</td></tr>
+<tr><td><code>reparent</code></td><td>Set <code>parent_id</code> to Bellhaven</td><td>Wrong parent, with no billing exposure</td></tr>
+<tr><td><code>reparent</code> (CHOW)</td><td>Create a new account under Bellhaven. The old account gets only <code>chow_current_account</code></td><td>Revenue &gt; 0 <b>and</b> AR &gt; 0, so billing must keep the old account</td></tr>
+<tr><td><code>duplicate</code></td><td>Losers get <code>duplicate_of_account</code> = survivor, plus <code>Inactive</code></td><td>Nothing is deleted, so it can be undone. The survivor is chosen by revenue, then active status, then correct parent</td></tr>
+<tr><td><code>stale</code></td><td><code>Needs Review</code> if there is any revenue or AR, else <code>Inactive</code>. The parent is unchanged</td><td>A scrape glitch must never silently close a paying customer</td></tr>
+<tr><td><code>new_account</code></td><td>Create under the Bellhaven parent</td><td>On the site, but not in the CRM</td></tr>
+<tr><td><code>needs_review</code> / <code>parent_conflict</code></td><td><code>Needs Review</code> + note</td><td>Low confidence, so a person decides</td></tr>
+</table>
+</section>
+
+<section id="chow">
+<h2>CHOW SOP handling</h2>
+<p>The change-of-ownership SOP says: if an account has revenue history <i>and</i> outstanding AR, billing needs the old account kept as it is. In that case, don't re-parent it. Create a new account under the correct parent and point the old one at it with <code>chow_current_account</code>. Otherwise, re-parent directly.</p>
+<p>The review app shows the CHOW check explicitly: revenue, AR, the current and correct parents, and which branch applies. It warns when the proposed actions don't match that branch. <b>At apply time</b>, the executor reads the live account again and refuses to re-parent if revenue and AR are both positive, even if the data changed after the proposal was made. Accounts already retired by CHOW are left out of later matching.</p>
+</section>
+
+<section id="safety">
+<h2>Idempotency and safety guards</h2>
+<div class="grid">
+<div class="card"><h3>Stable proposal ids</h3><p>Ids hash only stable inputs: kind, target, and payload without note text. An item that was approved, applied or rejected is never proposed again. Pending items the latest run no longer produces become <code>superseded</code>. <code>failed</code> items can be proposed again.</p></div>
+<div class="card"><h3>Converges</h3><p>Running the pipeline, applying everything and running it again gives <code>new: 0</code>, tested against the devserver seed data. Accounts the matcher already flagged are not proposed again.</p></div>
+<div class="card"><h3>Scrape guards</h3><p>The run stops if no parent is found, or if a scrape returns fewer than 10 locations or under 50% of the last run. When it stops, nothing is stored or superseded.</p></div>
+<div class="card"><h3>Single write path</h3><p>Nothing writes to the CRM without approval. Approval is CSRF-checked and atomically claimed (pending → approved), so a double click can't apply twice. Every step is logged, including created ids.</p></div>
+</div>
+</section>
+
+<section id="ai">
+<h2>How AI was used</h2>
+<p>I used Claude Code as a team I directed. I set the scope and wrote the module contracts (scraper, CRM client, matcher, store/app, executor), then ran five builder agents in parallel. Two reviewer agents then audited the result, one for efficiency and one for correctness against the brief. They found real bugs:</p>
+<ul>
+<li>An AR value formatted as <code>$1,200</code> got past the CHOW guard.</li>
+<li>An empty scrape would have marked every account Inactive.</li>
+<li>One account could match two locations.</li>
+<li>If the parent wasn't found, accounts would have been re-parented to null.</li>
+</ul>
+<p>I sorted the findings and had an agent fix them with regression tests, then ran five more improvement passes. My part was the scope, the contracts, sorting findings, checking output, and making every CRM approval decision myself.</p>
+<p><b>Verified:</b> unit, regression and offline end-to-end tests, and the full devserver demo (pipeline, apply, <code>scripts/verify_crm.py</code> exit 0, re-run <code>new: 0</code>). <b>Not yet verified:</b> the server's page-size cap; whether the CRM accepts <code>Needs Review</code> on a parent-level account; the CRM browser URL pattern; 34 locations scraped against the 35 the site claims.</p>
+</section>
+
+<section id="next">
+<h2>What's next</h2>
+<ul>
+<li>Make CHOW resumable (the log already records each step of a partial failure).</li>
+<li>Learn per-field confidence from reviewer decisions.</li>
+<li>Link contacts and the corporate office.</li>
+<li>Alert on aborted runs and old backlogs.</li>
+<li>Support other operators through config.</li>
+<li>Move to Postgres and a hosted review app with login, sharing state with the scheduler.</li>
+</ul>
+<p><a href="demo/index.html">Browse the read-only demo</a> &middot; <a href="https://github.com/kadomius-AI/bellhaven-sync">Source on GitHub</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">Bellhaven CRM reconciliation &middot; The demo data is fake (devserver seed); approvals are disabled in the demo.</div></footer>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+</body>
+</html>

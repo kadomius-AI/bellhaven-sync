@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset=utf-8><title>Bellhaven review (read-only demo)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f5f8;color:#1d2330}
+header{background:#1d2330;color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center}
+header a{color:#cfd6e4;text-decoration:none;font-weight:600}header a.brand{color:#fff;font-size:17px}header a:hover{color:#fff}
+main{padding:20px 24px;max-width:1300px;margin:0 auto}table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border-bottom:1px solid #e3e6ea;padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#eef0f3;font-weight:600}th a{color:inherit}tr.row:hover{background:#f7f9ff}
+.badge{padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
+.hi{background:#d4f5dd;color:#11602b}.mid{background:#fff0c2;color:#7a5a00}.lo{background:#fbd5d5;color:#8a1c1c}
+.st-pending{background:#e3e8ff;color:#2a3a8c}.st-applied{background:#d4f5dd;color:#11602b}.st-failed{background:#fbd5d5;color:#8a1c1c}
+.st-rejected,.st-superseded{background:#e6e6e6;color:#555}.st-approved{background:#fff0c2;color:#7a5a00}
+.k-fix{background:#dbeafe;color:#1e40af}.k-chow{background:#fde68a;color:#78350f}.k-dup{background:#ede9fe;color:#5b21b6}
+.k-new{background:#d1fae5;color:#065f46}.k-stale{background:#e5e7eb;color:#374151}.k-rev{background:#ffedd5;color:#9a3412}
+.k-par{background:#fee2e2;color:#991b1b}.k-ok{background:#f0fdf4;color:#166534}.k-unknown{background:#eee;color:#333}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:14px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}.diff{background:#fff4c4}.same{color:#888}.old{color:#8a1c1c;text-decoration:line-through}.new{color:#11602b;font-weight:600}
+pre{background:#f0f2f5;padding:8px;overflow:auto;font-size:12px;border-radius:4px}
+.sop{background:#fff7e6;border-left:4px solid #e0a000;padding:8px 12px}.err{background:#fde2e2;border-left:4px solid #c22}
+.ok{border-left:4px solid #1a7f37}.flash{background:#e3f2ff;padding:10px 14px;margin-bottom:12px;border-radius:6px}
+button{padding:7px 14px;cursor:pointer;border-radius:5px;border:1px solid #c8ccd4;background:#fff;font-weight:600}
+.approve{background:#1a7f37;color:#fff;border:0}.reject{background:#b42318;color:#fff;border:0}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:10px 16px;min-width:110px}
+.tile .n{font-size:24px;font-weight:700}.tile .l{font-size:12px;color:#5b6475;text-transform:uppercase;letter-spacing:.04em}
+.chips a{display:inline-block;margin:0 6px 6px 0;text-decoration:none;color:inherit}.chips a.sel .badge{outline:2px solid #1d2330}
+.muted{color:#5b6475;font-size:13px}kbd{background:#eef0f3;border:1px solid #c8ccd4;border-radius:3px;padding:0 5px;font-size:12px}
+.check{font-weight:700}.yes{color:#11602b}.no{color:#8a1c1c}.branch{font-size:16px;font-weight:700;margin:6px 0}
+ol.steps li{margin-bottom:8px}input,textarea{font:inherit;padding:5px;border:1px solid #c8ccd4;border-radius:4px;width:100%;margin:4px 0}
+.nav{display:flex;justify-content:space-between;align-items:center}</style></head><body><div style="background:#fff4c4;border-bottom:1px solid #e0c060;padding:10px 24px;font-size:14px"><b>Read-only demo on fake data &mdash; approvals are disabled.</b> Generated from the bundled practice dataset (devserver seed), not the live CRM. <a href="../index.html">&larr; Back to the project page</a></div>
+<header><a class=brand href="index.html">Bellhaven CRM reconciliation</a><a href="index.html">Queue</a><a href="history.html">Audit history</a></header><main>
+
+
+
+
+<div class=nav><p><a href="index.html">&larr; queue</a></p><p class=muted>
+
+ &nbsp; <kbd>j</kbd> <a href="proposal-0112bad043703f5c.html" id=next>next pending &rarr;</a>
+</p></div>
+<h2>#1f7e4302d48b0e1c <span class="badge k-fix" title="CRM fields are out of date vs. the website">Field fix</span> <span class="badge st-applied">applied</span>
+<span class="badge hi">confidence 92%</span></h2>
+<p>Location <b>bellhaven shores erie|16505</b> &middot; Account <b>ACC-2010</b>
+ &middot; <span>Open in CRM browser</span></p>
+<div class=card><b>Summary:</b> Update ACC-2010 name to match website (&#39;Bellhaven Shores of Erie&#39;)</div>
+
+<div class="card ok"><h3>Result: <span class="badge st-applied">applied</span></h3>
+<p><b>Applied 1 step(s) to the CRM</b></p>
+<p>Decided by <b>demo-reviewer</b> at 2026-12-03T19:16:00+00:00</p>
+<p>Open in CRM browser: <span>ACC-2010</span></p>
+<details><summary>Raw result JSON</summary><pre>{
+  "log": [
+    {
+      "fields": {
+        "name": "Bellhaven Shores of Erie",
+        "note": "Updated to match website: name \u0027Lakeview Shores of Erie\u0027 -\u003e \u0027Bellhaven Shores of Erie\u0027"
+      },
+      "i": 0,
+      "id": "ACC-2010",
+      "op": "update"
+    }
+  ],
+  "ok": true,
+  "refs": {}
+}</pre></details></div>
+
+<div class=card><h3>What will change (as proposed)</h3>
+<p><b>Account ACC-2010 — Lakeview Shores of Erie</b> <span>open in CRM</span></p>
+<table><tr><th>Field</th><th>Before (CRM now)</th><th>After</th></tr>
+<tr class="diff"><td>name</td><td class="old">Lakeview Shores of Erie</td><td class="new">Bellhaven Shores of Erie</td></tr><tr class="diff"><td>note</td><td class="old"></td><td class="new">Updated to match website: name &#39;Lakeview Shores of Erie&#39; -&gt; &#39;Bellhaven Shores of Erie&#39;</td></tr></table>
+</div>
+
+
+
+
+<div class=cols><div class=card><h3>Evidence and reasoning</h3>
+<ul><li>matched (score 0.92)</li><li>outdated: name</li><li>street number 4930 matches</li><li>street line identical after normalization (&#39;4930 West Lake Road&#39; ~ &#39;4930 W Lake Rd&#39;)</li><li>zip 16505 matches</li><li>city &#39;Erie&#39; matches</li><li>name similarity 0.71 (&#39;Lakeview Shores of Erie&#39; vs &#39;Bellhaven Shores of Erie&#39;)</li><li>website care offerings: assisted living, memory support (no care field in CRM)</li><li>score via floor: same street address + zip</li></ul>
+<b>Match scores</b><table><tr><td>address</td><td>1.0</td></tr><tr><td>breakdown</td><td>{"address": 0.45, "name": 0.177, "phone": 0.0, "website": 0.0, "zip": 0.2}</td></tr><tr><td>campus_guard</td><td>False</td></tr><tr><td>care_overlap</td><td>None</td></tr><tr><td>city_match</td><td>True</td></tr><tr><td>name</td><td>0.71</td></tr><tr><td>phone</td><td>0.0</td></tr><tr><td>rule</td><td>floor: same street address + zip</td></tr><tr><td>street_number_mismatch</td><td>False</td></tr><tr><td>website</td><td>0.0</td></tr><tr><td>zip_match</td><td>True</td></tr></table>
+<b>Field diffs (website vs CRM)</b><table><tr><th>Field</th><th>Website</th><th>CRM</th></tr>
+<tr class=diff><td>name</td><td>Bellhaven Shores of Erie</td><td>Lakeview Shores of Erie</td></tr></table></div>
+<div class=card><h3>Revenue / AR</h3><table><tr><td>crm.lifetime_revenue</td><td>$520,000.00</td></tr><tr><td>crm.outstanding_ar</td><td>$3,000.00</td></tr></table></div></div>
+
+<div class=cols><div class=card><h3>Website record</h3>
+<table><tr class=""><td>address</td><td>4930 W Lake Rd</td></tr><tr class=""><td>administrator</td><td>Angela Quinn</td></tr><tr class=""><td>care_offerings</td><td>[&#39;Assisted Living&#39;, &#39;Memory Support&#39;]</td></tr><tr class=""><td>city</td><td>Erie</td></tr><tr class="diff"><td>name</td><td>Bellhaven Shores of Erie</td></tr><tr class=""><td>phone</td><td>(614) 792-9343</td></tr><tr class=""><td>state</td><td>PA</td></tr><tr class=""><td>url</td><td>http://devserver.test/communities/bellhaven-shores-of-erie</td></tr><tr class=""><td>zip</td><td>16505</td></tr></table>
+</div><div class=card><h3>CRM record</h3>
+<table><tr class=""><td>chow_current_account</td><td>None</td></tr><tr class=""><td>city</td><td>Erie</td></tr><tr class=""><td>duplicate_of_account</td><td>None</td></tr><tr class=""><td>id</td><td>ACC-2010</td></tr><tr class=""><td>lifetime_revenue</td><td>520000</td></tr><tr class="diff"><td>name</td><td>Lakeview Shores of Erie</td></tr><tr class=""><td>note</td><td></td></tr><tr class=""><td>outstanding_ar</td><td>3000</td></tr><tr class=""><td>parent_id</td><td>ACC-1000</td></tr><tr class=""><td>phone</td><td></td></tr><tr class=""><td>state</td><td>PA</td></tr><tr class=""><td>status</td><td>Active</td></tr><tr class=""><td>street</td><td>4930 West Lake Road</td></tr><tr class=""><td>website</td><td></td></tr><tr class=""><td>zip</td><td>16505</td></tr></table>
+</div></div>
+
+<div class=card><h3>Steps that run on approve (1)</h3>
+<ol class=steps><li>Update account ACC-2010: name → Bellhaven Shores of Erie — [update] PATCH /accounts/ACC-2010<details><summary class=muted>JSON body</summary><pre>{
+  &#34;name&#34;: &#34;Bellhaven Shores of Erie&#34;,
+  &#34;note&#34;: &#34;Updated to match website: name &#39;Lakeview Shores of Erie&#39; -&gt; &#39;Bellhaven Shores of Erie&#39;&#34;
+}</pre></details></li></ol></div>
+
+
+<script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var g=function(i){var el=document.getElementById(i);if(el)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script></main></body></html>
