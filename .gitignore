@@ -1,0 +1,17 @@
+# runtime state / outputs
+data/state.db
+data/state.db-*
+data/snapshots/
+data/*.json
+data/*.log
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+# secrets
+.env
+.token
+# archives
+*.zip

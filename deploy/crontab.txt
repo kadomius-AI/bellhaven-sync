@@ -1,0 +1,4 @@
+# PRIMARY schedule: run on the same host/checkout as the review app (python -m app.server)
+# so both use /opt/bellhaven/data/state.db.
+# Daily at 06:17 server time. BH_TOKEN must be set in /etc/environment or the line below.
+17 6 * * * cd /opt/bellhaven && BH_TOKEN="$(cat /opt/bellhaven/.token)" /opt/bellhaven/.venv/bin/python pipeline.py >> /opt/bellhaven/data/pipeline.log 2>&1

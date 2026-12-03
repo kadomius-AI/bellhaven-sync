@@ -1,0 +1,41 @@
+[project]
+name = "bellhaven"
+version = "0.1.0"
+description = "Bellhaven CRM reconciliation: scrape locations, propose CRM fixes, human review, apply."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+# Pragmatic baseline the current code passes. See docs/reviews/lint.md for stricter-rule findings.
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # long lines (mostly tests / SQL strings)
+    "E741",  # short names like `l`
+    "E401",  # multiple imports on one line (house style)
+    "E402",  # imports after sys.path tweaks
+    "E701",  # one-line `if x: return` in test fakes
+    "E702",  # semicolon-joined statements in tests
+    "E731",  # small local lambdas
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Known findings tracked in docs/reviews/lint.md; remove once fixed.
+"matcher.py" = ["F841"]
+"tests/test_app.py" = ["F401"]
