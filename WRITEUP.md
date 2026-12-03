@@ -1,6 +1,6 @@
 # Bellhaven CRM Reconciliation — Writeup
 
-**Repo:** https://github.com/kadomius-AI/bellhaven-sync · **Demo (~2 min):** [DEMO LINK] · **Time spent:** [TIME SPENT]
+**Repo:** https://github.com/kadomius-AI/bellhaven-sync · **Demo (~2 min):** https://kadomius-ai.github.io/bellhaven-sync/demo/ (read-only, practice data); video: [VIDEO LINK] · **Time spent:** [TIME SPENT]
 
 ## Problem and approach
 Bellhaven's public locations site is the source of truth; the CRM has drifted (renamed and moved communities, duplicates, wrong parents, closed sites, a decoy parent). I built a daily pipeline that scrapes the site, snapshots the CRM, and writes **proposals** with evidence to SQLite. A reviewer approves or rejects each one in a small Flask app; only approved items reach the CRM, through one executor. The pipeline itself never writes to the CRM. Details: `docs/ARCHITECTURE.md`.
