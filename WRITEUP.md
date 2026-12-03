@@ -1,37 +1,24 @@
-# Bellhaven CRM Reconciliation — Writeup
+# Bellhaven CRM Reconciliation: Writeup
 
-**Repo:** https://github.com/kadomius-AI/bellhaven-sync · **Demo (~2 min):** https://kadomius-ai.github.io/bellhaven-sync/demo/ (read-only, practice data); video: [VIDEO LINK] · **Time spent:** [TIME SPENT]
+**Repo:** https://github.com/kadomius-AI/bellhaven-sync · **Live demo:** https://kadomius-ai.github.io/bellhaven-sync/demo/ · **Video:** [VIDEO LINK] · **Time spent:** [TIME SPENT]
 
-## Problem and approach
-Bellhaven's public locations site is the source of truth; the CRM has drifted (renamed and moved communities, duplicates, wrong parents, closed sites, a decoy parent). I built a daily pipeline that scrapes the site, snapshots the CRM, and writes **proposals** with evidence to SQLite. A reviewer approves or rejects each one in a small Flask app; only approved items reach the CRM, through one executor. The pipeline itself never writes to the CRM. Details: `docs/ARCHITECTURE.md`.
+## Approach
+The public site is the truth; the CRM has drifted (renamed/moved communities, duplicates, wrong parents, closed sites, a decoy parent). A daily pipeline scrapes the site, snapshots the CRM and writes **proposals with evidence** to SQLite. I approve or reject each in a small Flask app; one executor applies only approved items and re-checks the CHOW rule and the values the reviewer saw against live data, and resumes a partially failed CHOW without re-creating accounts. The pipeline never writes to the CRM. Decision table, guards and layout: `README.md`.
 
 ## Matching
-Addresses are normalized (case, punctuation, suffix abbreviations, suites removed), along with 5-digit ZIPs, 10-digit phones, and names with brand/filler words removed (so a rebrand doesn't break a match). Each score is weighted: address 0.45, ZIP 0.20, name 0.25, phone 0.05, location URL 0.05. Some cases set a minimum score: same address + ZIP scores at least 0.9, and a phone or URL match scores at least 0.75. Different street numbers halve the address score, except that an identical brand-normalized name with the same city and ZIP still counts as a match (0.8): the community was re-numbered, so it becomes an address `field_fix`, not a new account. A pair counts as a match at **0.72 or above**. From 0.50 to 0.72 it is ambiguous: the location gets a `new_account` proposal and the candidate is flagged `Needs Review`, and the reviewer chooses. Assignment is **one-to-one and greedy, best score first**, so an account can't match two locations. An extra strong account whose best location is already taken forms a **duplicate group**. Already-settled accounts (CHOW-retired, or retired as duplicates) are excluded from matching. The parent is the Bellhaven-named, top-level account with the most children; any other candidate is a **decoy** and gets a `parent_conflict` proposal. If no parent is found, the run aborts.
-
-| Kind | CRM action | Why |
-|---|---|---|
-| field_fix | update name/street/city/state/zip + note | matched, data outdated |
-| reparent | set `parent_id` to Bellhaven | wrong parent, no billing exposure |
-| reparent (CHOW) | create new account under Bellhaven; old account gets only `chow_current_account` | revenue > 0 **and** AR > 0: billing must keep the old account |
-| duplicate | losers: `duplicate_of_account` = survivor, `Inactive` | nothing deleted; reversible. Survivor ranked by revenue, active status, correct parent |
-| stale | `Needs Review` if any revenue/AR, else `Inactive`; parent unchanged | a scrape glitch must never silently close a paying customer |
-| new_account | create under Bellhaven parent | on site, not in CRM |
-| needs_review / parent_conflict | `Needs Review` + note | low confidence: a human decides |
-
-**CHOW at apply time:** before any `parent_id` change, the executor re-reads the live account and refuses to re-parent if revenue and AR are both positive, even if the data changed after the proposal was made.
-
-**Idempotency:** proposal ids hash only stable inputs (kind, target, payload without note text). An approved, applied or rejected item is never proposed again. Pending items the latest run no longer produces become `superseded`, and `failed` items can be proposed again. The matcher also converges on its own: accounts it already flagged (decoy parent, stale `Needs Review`) are not re-proposed, so pipeline → apply all → re-run gives `new: 0` (tested against the devserver seed data). **Guards:** no parent → abort; a scrape with < 10 locations or < 50% of the last run → abort, with nothing stored or superseded; nothing writes without approval.
+Normalized address (abbreviations, suites, ordinals), 5-digit ZIP, phone, URL and a brand-stripped name (so a rebrand still matches), weighted 0.45/0.20/0.25/0.05/0.05. Floors: same address + ZIP >= 0.85; same phone or URL >= 0.75. A street-number mismatch halves the address score, but identical name + city + ZIP scores 0.8: a re-numbered community becomes an address fix, not a new account. A campus guard caps same-address/different-name pairs at 0.65 so sibling facilities go to review. **>= 0.72 matches; 0.50-0.72** yields a `new_account` plus a `needs_review` flag on the candidate. Assignment is one-to-one, best score first; extra strong accounts form a duplicate group. The primary parent is the Bellhaven top-level account with the most children; others get `parent_conflict`. Retired and already-flagged accounts are skipped, so pipeline -> apply all -> re-run gives `new: 0`.
 
 ## How I used AI
-I used Claude Code as a team I directed. I set the scope and defined module contracts (scraper, CRM client, matcher, store/app, executor), then ran five builder agents in parallel. Next, two reviewer agents audited the result: one for efficiency, one for correctness against the brief. Their findings were real: a `$1,200`-formatted AR string got past the CHOW guard, an empty scrape would have marked every account Inactive, one account could match two locations, and an unfound parent would re-parent accounts to null. I triaged the findings, had an agent fix them with regression tests, then ran five more improvement passes. My role was scoping, contracts, triage, verifying output, and making **every CRM approval decision myself**.
+I used Claude Code as a team I directed: I set scope and module contracts, ran five builder agents in parallel, then two reviewer agents (efficiency; correctness vs the brief). They found real bugs: a `$1,200`-formatted AR string slipped past the CHOW guard, an empty scrape would have marked every account Inactive, one account could match two locations, and a missing parent would re-parent to null. I triaged, had fixes landed with regression tests, ran further improvement passes, verified the output, and made **every CRM approval decision myself**.
 
-**Verified:** unit, findings-regression and offline end-to-end tests, plus the full devserver demo (`make demo`, apply, `scripts/verify_crm.py` exit 0, re-run `new: 0`). **Not verified:** the server's page-size cap; whether the CRM accepts `Needs Review` on a parent-level account; the CRM browser URL pattern; 34 locations scraped vs 35 claimed on the site.
+**Verified:** unit, regression and offline end-to-end tests; full devserver demo (`make demo`, apply, `make verify` exit 0, re-run `new: 0`). **Not verified live:** page-size cap, real partial-failure resume, `Needs Review` on a parent-level account, CRM browser URL pattern, 34 listed vs 35 claimed locations.
 
 ## Results on the live CRM
-| Kind | Proposed | Approved | Rejected |
-|---|---|---|---|
-| field_fix / reparent / CHOW / duplicate / stale / new_account / needs_review / parent_conflict | [fill after run] | [fill after run] | [fill after run] |
-Re-run after decisions: new = [fill after run].
+| field_fix | reparent | CHOW | duplicate | stale | new_account | needs_review | parent_conflict |
+|---|---|---|---|---|---|---|---|
+| [fill] | [fill] | [fill] | [fill] | [fill] | [fill] | [fill] | [fill] |
+
+Approved / rejected: [fill]. Re-run after decisions: new = [fill].
 
 ## Next
-Resumable CHOW (the partial-failure log already records each step); learn per-field confidence from reviewer decisions; link contacts and the corporate office; alert on aborted runs and stale backlogs; generalize to other operators via config; Postgres plus a hosted, authenticated review app shared with the scheduler.
+Confidence learned from my review decisions; contact and corporate-office linking; alerts on aborted runs; multi-operator config; Postgres plus a hosted, authenticated review app shared with the scheduler.

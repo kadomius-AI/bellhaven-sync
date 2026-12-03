@@ -13,5 +13,6 @@ __pycache__/
 # secrets
 .env
 .token
+data/.secret
 # archives
 *.zip

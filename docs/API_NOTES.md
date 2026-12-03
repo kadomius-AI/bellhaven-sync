@@ -42,15 +42,15 @@ field names could not be observed. Expected (FastAPI CRM convention, UNVERIFIED)
 - list response: either a bare list or an envelope like
   `{"items"|"data"|"results": [...], "total", "page", "page_size"}` — clients must
   handle both: take the first of `items`/`data`/`results`/`accounts` that is a list;
-  stop paging when a page returns fewer than `page_size` rows (or empty).
+  stop paging on an empty page or once `total` is reached (not on a short page).
 - account: `id`, `name`, `street`/`address`, `city`, `state`, `zip`, `parent_id`,
   plus likely `phone`, `care_type`/`care_offerings`, `status`/`type`.
   Query param names (`street`, `city`, `state`, `zip`, `parent_id`) strongly suggest
   those exact field names on the account object.
 - No enum values are declared anywhere in the spec.
 
-Recommendation for crm_client.py: keep a field-mapping dict in one place, and
-log the first raw account record seen so the mapping can be confirmed.
+Implemented: `python pipeline.py --check` prints one raw account and fails if required fields are missing;
+the CRM write field for the address is set in `matcher.CRM_WRITE_FIELD`.
 
 ## Website care-offering values (observed on /communities, for mapping)
 - `Assisted Living`

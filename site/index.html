@@ -4,158 +4,445 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bellhaven CRM reconciliation</title>
-<meta name="description" content="A daily pipeline that reconciles a CRM against a public locations site, with human approval before any write.">
+<meta name="description" content="A daily pipeline that reconciles a CRM against a public locations site. Every change is proposed with evidence and approved by a person before it is written.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2330;--mut:#5b6475;--line:#e3e6ea;--bg:#f6f7f9;--acc:#1a7f37;--warn:#e0a000}
+:root{
+  --paper:#F2F5F9; --card:#FFFFFF; --ink:#14213A; --mut:#55627A; --line:#D5DCE6;
+  --site:#2F5BD3; --crm:#7A4FC9; --ok:#0E7A5F; --ok-bg:#DDF3EA; --hold:#A8570B; --hold-bg:#FBEBD5;
+  --diff:#FFE7A3; --code:#E7ECF3;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0F1828; --card:#162236; --ink:#E6ECF5; --mut:#9AA8BE; --line:#2A3A55;
+  --site:#7EA2FF; --crm:#B99BF2; --ok:#4FD1A5; --ok-bg:#12382F; --hold:#F2B15E; --hold-bg:#3A2A12;
+  --diff:#5A4A12; --code:#1F2D45;
+}}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding:0 24px}
-header.hero{background:var(--ink);color:#fff;padding:64px 0 48px}
-header.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
-header.hero p{color:#cfd6e4;font-size:18px;max-width:680px;margin:0 0 26px}
-.btns a{display:inline-block;padding:10px 18px;border-radius:6px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
-.btn1{background:#fff;color:var(--ink)}.btn2{border:1px solid #6b7488;color:#fff}
-.btn1:hover{background:#e8ebf1}.btn2:hover{border-color:#fff}
-nav.toc{border-bottom:1px solid var(--line);background:var(--bg);font-size:14px;position:sticky;top:0;z-index:2}
-nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
-nav.toc a{color:var(--mut);text-decoration:none}nav.toc a:hover{color:var(--ink)}
-section{padding:40px 0 8px}
-h2{font-size:24px;margin:0 0 12px}h3{font-size:17px;margin:22px 0 6px}
-p,li{font-size:16px}a{color:#1f4fbf}
-code{background:#eef0f3;padding:1px 5px;border-radius:3px;font-size:.9em}
-table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-.note{background:#fff7e6;border-left:4px solid var(--warn);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
-.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
-.card h3{margin-top:0}
-.diagram{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg);overflow-x:auto}
-pre.mermaid{margin:0;background:none;font-size:13px}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--mut);font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--site);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--site);outline-offset:3px;border-radius:4px}
+code{font:500 .86em var(--mono);background:var(--code);padding:.1em .4em;border-radius:4px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;margin-bottom:.6em}
+h3{font-size:1.2rem;font-weight:700;margin-bottom:.35em}
+section{padding:88px 0 0}
+section.wrap{padding-top:96px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:.95rem}
+.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap}
+.bar nav a{color:var(--mut);text-decoration:none}.bar nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:40px 0 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.hero .lede{font-size:1.2rem;color:var(--mut);max-width:34em;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:flex;gap:0;margin:40px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.stats li{flex:1;padding:14px 18px 0 0}
+.stats b{display:block;font:800 2.2rem/1 var(--display);letter-spacing:-.03em}
+.stats span{font-size:.9rem;color:var(--mut)}
+
+/* the reconcile card: signature element */
+.recon{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px rgba(20,33,58,.35)}
+.recon .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rec{border-radius:12px;padding:14px 14px 12px;font:400 .84rem/1.55 var(--mono);border:1.5px solid}
+.rec.site{border-color:var(--site)}.rec.crm{border-color:var(--crm)}
+.rec h4{margin:0 0 8px;gap:8px;flex-wrap:wrap;font:600 .8rem var(--body);display:flex;justify-content:space-between}
+.rec.site h4{color:var(--site)}.rec.crm h4{color:var(--crm)}
+.rec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.rec dt{color:var(--mut)}.rec dd{margin:0;overflow-wrap:anywhere}
+mark{background:var(--diff);color:inherit;border-radius:3px;padding:0 2px}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{font:500 .78rem var(--mono);padding:3px 9px;border-radius:999px;background:var(--code)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.hold{background:var(--hold-bg);color:var(--hold)}
+.meter{height:10px;border-radius:999px;background:var(--code);position:relative;margin:8px 0 6px}
+.meter i{position:absolute;inset:0 auto 0 0;width:80%;border-radius:inherit;background:var(--ok);transform-origin:left;animation:fill 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
+.meter .t{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.meter .t::after{content:attr(data-l);position:absolute;top:16px;left:-14px;font:500 .7rem var(--mono);color:var(--mut)}
+@keyframes fill{from{transform:scaleX(0)}}
+.verdict{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:22px;padding-top:14px;border-top:1px dashed var(--line)}
+.verdict b{font:800 1.6rem var(--display)}
+.stamp{font:600 .85rem var(--body);padding:6px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok)}
+
+.honest{display:flex;gap:12px;align-items:flex-start;background:var(--hold-bg);color:var(--ink);border-radius:12px;padding:14px 18px;margin:36px 0 0;font-size:.97rem}
+.honest svg{flex:none;margin-top:3px;color:var(--hold)}
+
+/* pipeline */
+.pipe{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin-top:28px;overflow-x:auto}
+.pipe svg{display:block;min-width:820px;width:100%;height:auto}
+.pipe .n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.pipe .n.key rect{stroke:var(--ink);stroke-width:2}
+.pipe .n.gate rect{fill:var(--ok-bg);stroke:var(--ok)}
+.pipe text{fill:var(--ink);font:600 14px var(--body)}
+.pipe text.s{fill:var(--mut);font:400 12px var(--body)}
+.pipe .e{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1.6s linear infinite}
+.pipe .e.w{stroke:var(--ok);stroke-width:2.2}
+.pipe .zone{fill:none;stroke:var(--line);stroke-dasharray:3 4}
+.pipe text.z{fill:var(--mut);font:500 12px var(--mono)}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 32px;margin-top:26px}
+.legend p{margin:0;font-size:.97rem;color:var(--mut)}.legend b{color:var(--ink)}
+
+/* matching worked example */
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.steps>li{padding:18px 20px 0 0;border-right:1px solid var(--line);margin-right:20px}
+.steps>li:last-child{border:0;margin:0}
+.steps .k{font:800 1rem var(--display);color:var(--mut)}
+.steps h3{margin-top:4px}
+.steps p{font-size:.95rem;color:var(--mut);margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{text-align:left;padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}td.n{text-align:right;font-family:var(--mono)}
+.rules{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 36px}
+.rules p{margin:0;font-size:.97rem}
+
+/* classification */
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+.kind{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,var(--ink));border-radius:10px;padding:16px 18px}
+.kind h3{font:500 1rem var(--mono);letter-spacing:0;color:var(--c)}
+.kind p{margin:.4em 0 0;font-size:.93rem}
+.kind .why{color:var(--mut)}
+.kind.fix{--c:var(--site)}.kind.rep{--c:var(--crm)}.kind.dup{--c:var(--mut)}.kind.new{--c:var(--ok)}.kind.hum{--c:var(--hold)}
+
+/* CHOW */
+.chow{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;margin-top:10px}
+.flow svg{width:100%;height:auto;display:block}
+.flow .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.flow .dia{fill:var(--hold-bg);stroke:var(--hold);stroke-width:1.6}
+.flow .yes{fill:var(--card);stroke:var(--crm);stroke-width:2}
+.flow .no{fill:var(--card);stroke:var(--ok);stroke-width:2}
+.flow .live{fill:var(--ok-bg);stroke:var(--ok);stroke-width:1.5;stroke-dasharray:4 3}
+.flow text{fill:var(--ink);font:500 13.5px var(--body)}
+.flow text.h{font:700 14.5px var(--display)}
+.flow text.m{fill:var(--mut);font:400 12.5px var(--body)}
+.flow text.c{font:500 12px var(--mono)}
+.flow path{fill:none;stroke:var(--mut);stroke-width:1.6}
+.flow .lbl{font:600 12px var(--body);fill:var(--mut)}
+
+/* safety */
+.guards{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:28px;border-top:1.5px solid var(--ink)}
+.guards>div{padding:22px 28px 22px 0;border-bottom:1px solid var(--line)}
+.guards>div:nth-child(odd){border-right:1px solid var(--line)}
+.guards>div:nth-child(even){padding-left:28px}
+.guards p{margin:0;color:var(--mut);font-size:.97rem}
+
+/* AI */
+.ai{background:var(--ink);color:var(--paper);border-radius:24px;padding:56px 48px;margin-top:88px}
+.ai h2{color:var(--paper)}
+.ai .prose p{color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.ai a{color:inherit}
+.ai code{background:color-mix(in srgb,var(--paper) 16%,transparent);color:var(--paper)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0;list-style:none;padding:0;counter-reset:t}
+.timeline li{border-top:3px solid color-mix(in srgb,var(--paper) 30%,transparent);padding-top:14px;font-size:.95rem}
+.timeline li:last-child{border-color:var(--ok)}
+.timeline b{display:block;font:800 1.5rem var(--display);margin-bottom:4px}
+.timeline span{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--paper);opacity:.85}
+.bugs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;padding:0;list-style:none;margin:0}
+.bugs li{padding-left:18px;position:relative;font-size:.97rem}
+.bugs li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--hold)}
+.human{margin-top:30px;padding:18px 22px;border-radius:12px;border:1.5px solid var(--ok);font-size:1.02rem}
+.vrf{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;font-size:.95rem}
+.vrf h3{color:var(--paper);font-size:1.05rem}
+.vrf ul{margin:0;padding-left:1.1em}.vrf li{color:color-mix(in srgb,var(--paper) 78%,transparent)}
+
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;margin-top:22px;padding:0;list-style:none}
+.next li{border-top:1px solid var(--line);padding-top:12px;font-size:.97rem}
+.next b{display:block}
+.next span{color:var(--mut)}
+
+footer{margin-top:96px;border-top:1.5px solid var(--ink);padding:28px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline}
+footer p{margin:0;color:var(--mut);font-size:.92rem;max-width:52ch}
+footer nav{display:flex;gap:20px;font-weight:600}
+
+@media (max-width:920px){
+  .hero,.chow{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:24px}
+  .steps>li:nth-child(2){border-right:0;margin-right:0}
+  .timeline{grid-template-columns:1fr 1fr}
+  .next{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  section,section.wrap{padding-top:64px}
+  .bar nav{display:none}
+  .stats{flex-wrap:wrap}.stats li{flex:1 1 45%;padding-bottom:12px}
+  .recon{padding:14px}.recon .row{grid-template-columns:1fr}
+  .steps,.guards,.bugs,.vrf,.next,.timeline{grid-template-columns:1fr}
+  .steps>li{border-right:0;margin-right:0}
+  .guards>div,.guards>div:nth-child(even){padding:18px 0;border-right:0}
+  .ai{padding:36px 22px;border-radius:18px;margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<h1>Bellhaven CRM reconciliation</h1>
-<p>A daily pipeline that compares a senior-living operator's public locations site with its CRM and proposes fixes. Each fix comes with evidence. A person approves it before anything is written.</p>
-<div class="btns">
-<a class="btn1" href="demo/index.html">Open the read-only demo</a>
-<a class="btn2" href="https://github.com/kadomius-AI/bellhaven-sync">View on GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Bellhaven CRM reconciliation, top of page">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    bellhaven-sync
+  </a>
+  <nav aria-label="Sections">
+    <a href="#pipeline">Pipeline</a><a href="#matching">Matching</a><a href="#kinds">Proposals</a><a href="#chow">CHOW</a><a href="#safety">Safety</a><a href="#ai">AI use</a>
+  </nav>
+</header>
 </div>
-</div></header>
 
-<nav class="toc"><div class="wrap">
-<a href="#problem">Problem</a><a href="#how">How it works</a><a href="#matching">Matching</a><a href="#kinds">Classification</a>
-<a href="#chow">CHOW</a><a href="#safety">Safety</a><a href="#ai">AI use</a><a href="#next">Next</a>
-</div></nav>
+<main id="main">
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Keep the CRM true to the website, without letting a script edit billing.</h1>
+      <p class="lede">A daily pipeline compares Bellhaven's public locations site with the CRM and proposes each fix with its evidence. A person approves it, and one executor writes it.</p>
+      <div class="cta">
+        <a class="btn primary" href="demo/index.html">Open the review demo</a>
+        <a class="btn" href="https://github.com/kadomius-AI/bellhaven-sync">Read the source</a>
+      </div>
+      <ul class="stats" aria-label="Key numbers">
+        <li><b>335</b><span>tests, incl. offline end-to-end</span></li>
+        <li><b>7</b><span>proposal kinds</span></li>
+        <li><b>3</b><span>guards that abort a run</span></li>
+        <li><b>1</b><span>path that writes to the CRM</span></li>
+      </ul>
+    </div>
 
-<main class="wrap">
-<div class="note">The demo and every example on this page come from the <b>bundled practice dataset</b> (a fake site and CRM in <code>devserver/</code>). They are not results from the live CRM.</div>
+    <figure class="recon" aria-label="Worked example: one website location matched to one CRM account" style="margin:0">
+      <div class="row">
+        <div class="rec site">
+          <h4><span>Website</span><span>bellhaven-of-granville</span></h4>
+          <dl><dt>name</dt><dd>Bellhaven of Granville</dd>
+          <dt>street</dt><dd><mark>1500</mark> Newark Granville Rd</dd>
+          <dt>city</dt><dd>Granville, OH</dd><dt>zip</dt><dd>43023</dd></dl>
+        </div>
+        <div class="rec crm">
+          <h4><span>CRM</span><span>ACC-2011</span></h4>
+          <dl><dt>name</dt><dd>Bellhaven of Granville</dd>
+          <dt>street</dt><dd><mark>1450</mark> Newark Granville Rd</dd>
+          <dt>city</dt><dd>Granville, OH</dd><dt>zip</dt><dd>43023</dd></dl>
+        </div>
+      </div>
+      <div class="signals" aria-label="Signals">
+        <span class="chip ok">name 1.00</span><span class="chip ok">zip =</span><span class="chip ok">city =</span><span class="chip hold">street no. differs</span>
+      </div>
+      <div class="meter" role="img" aria-label="Score 0.80, match threshold 0.72"><i></i><span class="t" style="left:72%" data-l="0.72"></span></div>
+      <div class="verdict">
+        <div><b>0.80</b> <span style="color:var(--mut);font-size:.9rem">same name, city and ZIP; street renumbered</span></div>
+        <span class="stamp">field_fix: street</span>
+      </div>
+    </figure>
+  </div>
 
-<section id="problem">
-<h2>Problem</h2>
-<p>Bellhaven's public locations site is the source of truth. The CRM has drifted from it: communities have been renamed and moved, some have duplicates or the wrong parent, some have closed, and there is a decoy parent account. Fixing this by hand is slow, and silent automated fixes are risky, because billing depends on some of these accounts.</p>
-</section>
-
-<section id="how">
-<h2>How it works</h2>
-<p>The pipeline scrapes the site, takes a read-only snapshot of the CRM, and writes <b>proposals</b> with evidence to SQLite. A reviewer approves or rejects each one in a small Flask app. Only approved items reach the CRM, and they all go through one executor. The pipeline itself never writes to the CRM.</p>
-<div class="diagram"><pre class="mermaid">
-flowchart LR
-  S[scraper<br/>public site] --> P[pipeline<br/>daily, CRM read-only]
-  C[crm_client<br/>GET /accounts] --> P
-  P -->|guards| M[matcher<br/>normalize, score,<br/>1:1 assign, dupes,<br/>decoy parent, CHOW]
-  M -->|proposals + evidence| D[(SQLite state.db)]
-  D --> A[review app]
-  A -->|approve| E[executor<br/>re-checks CHOW live]
-  A -->|reject + reason| D
-  E -->|create / update only| CRM[(CRM)]
-  E -->|applied / failed + step log| D
-</pre></div>
-</section>
-
-<section id="matching">
-<h2>Matching approach</h2>
-<p>Addresses are normalized: case, punctuation and suffix abbreviations are made consistent, and suites are removed. ZIPs are cut to 5 digits and phones to 10. Brand and filler words are removed from names, so a rebrand does not break a match.</p>
-<table>
-<tr><th>Signal</th><th>Weight</th></tr>
-<tr><td>Address</td><td>0.45</td></tr><tr><td>Name</td><td>0.25</td></tr><tr><td>ZIP</td><td>0.20</td></tr>
-<tr><td>Phone</td><td>0.05</td></tr><tr><td>Location URL</td><td>0.05</td></tr>
-</table>
-<ul>
-<li><b>Floors:</b> same address and ZIP scores at least 0.9. A phone or URL match scores at least 0.75.</li>
-<li><b>Re-numbered streets:</b> a different street number halves the address score. If the brand-normalized name, city and ZIP are all the same, the pair still matches (0.8) and becomes an address <code>field_fix</code>, not a new account.</li>
-<li><b>Thresholds:</b> 0.72 or above is a match. From 0.50 to 0.72 is ambiguous: the location gets a <code>new_account</code> proposal, the candidate is flagged <code>Needs Review</code>, and the reviewer decides.</li>
-<li><b>Assignment</b> is one-to-one and greedy, best score first, so one account can't match two locations. A strong extra account whose best location is already taken joins a <b>duplicate group</b>.</li>
-<li><b>Parent:</b> the top-level account with Bellhaven in its name and the most children. Any other candidate is a <b>decoy</b> and gets a <code>parent_conflict</code> proposal. If no parent is found, the run stops.</li>
-</ul>
-</section>
-
-<section id="kinds">
-<h2>Classification</h2>
-<table>
-<tr><th>Kind</th><th>CRM actions</th><th>Why</th></tr>
-<tr><td><code>field_fix</code></td><td>Update name, street, city, state, ZIP, and add a note</td><td>Matched, but the data is outdated</td></tr>
-<tr><td><code>reparent</code></td><td>Set <code>parent_id</code> to Bellhaven</td><td>Wrong parent, with no billing exposure</td></tr>
-<tr><td><code>reparent</code> (CHOW)</td><td>Create a new account under Bellhaven. The old account gets only <code>chow_current_account</code></td><td>Revenue &gt; 0 <b>and</b> AR &gt; 0, so billing must keep the old account</td></tr>
-<tr><td><code>duplicate</code></td><td>Losers get <code>duplicate_of_account</code> = survivor, plus <code>Inactive</code></td><td>Nothing is deleted, so it can be undone. The survivor is chosen by revenue, then active status, then correct parent</td></tr>
-<tr><td><code>stale</code></td><td><code>Needs Review</code> if there is any revenue or AR, else <code>Inactive</code>. The parent is unchanged</td><td>A scrape glitch must never silently close a paying customer</td></tr>
-<tr><td><code>new_account</code></td><td>Create under the Bellhaven parent</td><td>On the site, but not in the CRM</td></tr>
-<tr><td><code>needs_review</code> / <code>parent_conflict</code></td><td><code>Needs Review</code> + note</td><td>Low confidence, so a person decides</td></tr>
-</table>
-</section>
-
-<section id="chow">
-<h2>CHOW SOP handling</h2>
-<p>The change-of-ownership SOP says: if an account has revenue history <i>and</i> outstanding AR, billing needs the old account kept as it is. In that case, don't re-parent it. Create a new account under the correct parent and point the old one at it with <code>chow_current_account</code>. Otherwise, re-parent directly.</p>
-<p>The review app shows the CHOW check explicitly: revenue, AR, the current and correct parents, and which branch applies. It warns when the proposed actions don't match that branch. <b>At apply time</b>, the executor reads the live account again and refuses to re-parent if revenue and AR are both positive, even if the data changed after the proposal was made. Accounts already retired by CHOW are left out of later matching.</p>
-</section>
-
-<section id="safety">
-<h2>Idempotency and safety guards</h2>
-<div class="grid">
-<div class="card"><h3>Stable proposal ids</h3><p>Ids hash only stable inputs: kind, target, and payload without note text. An item that was approved, applied or rejected is never proposed again. Pending items the latest run no longer produces become <code>superseded</code>. <code>failed</code> items can be proposed again.</p></div>
-<div class="card"><h3>Converges</h3><p>Running the pipeline, applying everything and running it again gives <code>new: 0</code>, tested against the devserver seed data. Accounts the matcher already flagged are not proposed again.</p></div>
-<div class="card"><h3>Scrape guards</h3><p>The run stops if no parent is found, or if a scrape returns fewer than 10 locations or under 50% of the last run. When it stops, nothing is stored or superseded.</p></div>
-<div class="card"><h3>Single write path</h3><p>Nothing writes to the CRM without approval. Approval is CSRF-checked and atomically claimed (pending → approved), so a double click can't apply twice. Every step is logged, including created ids.</p></div>
+  <div class="honest" role="note">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 5v5M9 12.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <p style="margin:0">The demo and every example on this page come from the <b>bundled practice dataset</b> (a fake site and CRM in <code>devserver/</code>). They are not results from the live CRM.</p>
+  </div>
 </div>
+
+<section id="problem" class="wrap">
+  <div class="prose">
+    <h2>The CRM drifted from the site</h2>
+    <p>Bellhaven's public locations site is the source of truth. The CRM has drifted from it: communities were renamed and moved, some have duplicates or the wrong parent, some have closed, and there is a decoy parent account. Fixing this by hand is slow. Fixing it silently is risky, because billing depends on some of these accounts.</p>
+  </div>
 </section>
 
-<section id="ai">
-<h2>How AI was used</h2>
-<p>I used Claude Code as a team I directed. I set the scope and wrote the module contracts (scraper, CRM client, matcher, store/app, executor), then ran five builder agents in parallel. Two reviewer agents then audited the result, one for efficiency and one for correctness against the brief. They found real bugs:</p>
-<ul>
-<li>An AR value formatted as <code>$1,200</code> got past the CHOW guard.</li>
-<li>An empty scrape would have marked every account Inactive.</li>
-<li>One account could match two locations.</li>
-<li>If the parent wasn't found, accounts would have been re-parented to null.</li>
-</ul>
-<p>I sorted the findings and had an agent fix them with regression tests, then ran five more improvement passes. My part was the scope, the contracts, sorting findings, checking output, and making every CRM approval decision myself.</p>
-<p><b>Verified:</b> unit, regression and offline end-to-end tests, and the full devserver demo (pipeline, apply, <code>scripts/verify_crm.py</code> exit 0, re-run <code>new: 0</code>). <b>Not yet verified:</b> the server's page-size cap; whether the CRM accepts <code>Needs Review</code> on a parent-level account; the CRM browser URL pattern; 34 locations scraped against the 35 the site claims.</p>
+<section id="pipeline" class="wrap">
+  <h2>Read-only until a person says yes</h2>
+  <p class="prose">The pipeline scrapes the site, snapshots the CRM, and stores <b>proposals</b> with evidence in SQLite. Only approved proposals reach the executor, the single component allowed to write.</p>
+  <div class="pipe">
+    <svg viewBox="0 0 980 300" role="img" aria-labelledby="pipeT">
+      <title id="pipeT">Scraper and CRM client feed the daily pipeline, which runs guards and the matcher and stores proposals in SQLite. The review app reads them; approved items go to the executor, which writes to the CRM and logs results back.</title>
+      <rect class="zone" x="8" y="8" width="560" height="284" rx="14"/>
+      <text class="z" x="24" y="32">daily, read-only</text>
+      <rect class="zone" x="590" y="8" width="382" height="284" rx="14"/>
+      <text class="z" x="606" y="32">human-gated</text>
+
+      <path class="e" d="M168 92 C200 92 200 150 230 150"/>
+      <path class="e" d="M168 222 C200 222 200 162 230 162"/>
+      <path class="e" d="M380 156 L420 156"/>
+      <path class="e" d="M500 186 L500 222 L610 222"/>
+      <path class="e" d="M690 196 L690 156"/>
+      <path class="e w" d="M770 116 L800 116"/>
+      <path class="e w" d="M880 140 L880 196"/>
+      <path class="e" d="M840 236 C790 270 640 270 560 250"/>
+
+      <g class="n"><rect x="28" y="62" width="140" height="60" rx="10"/><text x="44" y="88">scraper</text><text class="s" x="44" y="106">public site, 3 pages</text></g>
+      <g class="n"><rect x="28" y="192" width="140" height="60" rx="10"/><text x="44" y="218">crm_client</text><text class="s" x="44" y="236">GET /accounts</text></g>
+      <g class="n key"><rect x="230" y="124" width="150" height="64" rx="10"/><text x="246" y="150">pipeline</text><text class="s" x="246" y="170">guards abort here</text></g>
+      <g class="n key"><rect x="420" y="124" width="140" height="62" rx="10"/><text x="436" y="150">matcher</text><text class="s" x="436" y="170">score, assign 1:1</text></g>
+      <g class="n"><rect x="430" y="222" width="130" height="50" rx="25"/><text x="448" y="252">state.db</text></g>
+      <g class="n"><rect x="610" y="196" width="160" height="56" rx="10"/><text x="626" y="220">proposals</text><text class="s" x="626" y="238">kind, payload, evidence</text></g>
+      <g class="n gate"><rect x="610" y="86" width="160" height="70" rx="10"/><text x="626" y="112">review app</text><text class="s" x="626" y="130">approve, or reject</text><text class="s" x="626" y="145">with a reason</text></g>
+      <g class="n key"><rect x="800" y="86" width="156" height="54" rx="10"/><text x="816" y="110">executor</text><text class="s" x="816" y="127">re-checks CHOW live</text></g>
+      <g class="n"><rect x="820" y="196" width="136" height="56" rx="10"/><text x="836" y="220">CRM</text><text class="s" x="836" y="238">create / update only</text></g>
+    </svg>
+  </div>
+  <div class="legend">
+    <p><b>Nothing is deleted.</b> Every write is a create or an update, so duplicates and closures stay reversible.</p>
+    <p><b>Results come back.</b> The executor logs each step, including created ids, to the same store as the proposal.</p>
+    <p><b>Same store, same answers.</b> Pipeline and review app share one <code>state.db</code>, which is what makes re-runs idempotent.</p>
+  </div>
 </section>
 
-<section id="next">
-<h2>What's next</h2>
-<ul>
-<li>Make CHOW resumable (the log already records each step of a partial failure).</li>
-<li>Learn per-field confidence from reviewer decisions.</li>
-<li>Link contacts and the corporate office.</li>
-<li>Alert on aborted runs and old backlogs.</li>
-<li>Support other operators through config.</li>
-<li>Move to Postgres and a hosted review app with login, sharing state with the scheduler.</li>
-</ul>
-<p><a href="demo/index.html">Browse the read-only demo</a> &middot; <a href="https://github.com/kadomius-AI/bellhaven-sync">Source on GitHub</a></p>
+<section id="matching" class="wrap">
+  <h2>How matching works</h2>
+  <p class="prose">The Granville example from the top of the page, step by step. These are the matcher's real numbers for those two seed records.</p>
+  <ol class="steps">
+    <li><span class="k">1</span><h3>Normalize</h3>
+      <p>Case, punctuation and street suffixes made consistent; suites dropped. ZIP to 5 digits, phone to 10. Brand words removed from names, so a rebrand does not break a match.</p></li>
+    <li><span class="k">2</span><h3>Signals</h3>
+      <p>Street text is 96% similar, but the numbers differ (1500 vs 1450), so the address signal is halved to 0.48.</p>
+      <p>Name 1.00. ZIP equal. No phone or URL on the CRM record.</p></li>
+    <li><span class="k">3</span><h3>Score</h3>
+      <table aria-label="Weighted score">
+        <tr><td>address 0.45 × 0.48</td><td class="n">0.216</td></tr>
+        <tr><td>name 0.25 × 1.00</td><td class="n">0.250</td></tr>
+        <tr><td>zip 0.20 × 1</td><td class="n">0.200</td></tr>
+        <tr><td>phone, url 0.05 each</td><td class="n">0</td></tr>
+        <tr><th>weighted sum</th><th class="n">0.666</th></tr>
+        <tr><th>floor: same name, city, zip</th><th class="n">0.800</th></tr>
+      </table></li>
+    <li><span class="k">4</span><h3>Decide</h3>
+      <p>0.80 clears the 0.72 match line, so ACC-2011 is kept and a <code>field_fix</code> updates its street. Without the floor this would have been a duplicate <code>new_account</code>.</p></li>
+  </ol>
+  <div class="rules">
+    <p><b>Thresholds.</b> 0.72 and up is a match. 0.50 to 0.72 is ambiguous: the location gets a <code>new_account</code> and the candidate a <code>needs_review</code>, and the reviewer picks.</p>
+    <p><b>One-to-one.</b> All pairs are ranked and assigned greedily, best first. An account cannot match two locations; a strong leftover joins a duplicate group.</p>
+    <p><b>Campus guard.</b> Same address but a clearly different facility name is capped at 0.65, so two buildings on one campus go to a person instead of merging.</p>
+    <p><b>Parent.</b> The top-level Bellhaven account with the most children. Any other candidate is a decoy and gets a <code>parent_conflict</code>. No parent found: the run stops.</p>
+  </div>
+</section>
+
+<section id="kinds" class="wrap">
+  <h2>Seven kinds of proposal</h2>
+  <p class="prose">Each proposal says what will change, field by field, and why. The reviewer sees the before and after.</p>
+  <div class="kinds">
+    <article class="kind fix"><h3>field_fix</h3><p>Update name, street, city, state or ZIP, and add a note.</p><p class="why">Matched, but the CRM data is outdated.</p></article>
+    <article class="kind rep"><h3>reparent</h3><p>Set <code>parent_id</code> to Bellhaven, or run the CHOW branch below.</p><p class="why">Matched under the wrong parent.</p></article>
+    <article class="kind dup"><h3>duplicate</h3><p>Losers get <code>duplicate_of_account</code> and <code>Inactive</code>.</p><p class="why">Survivor chosen by revenue, then active status, then parent. Nothing deleted.</p></article>
+    <article class="kind hum"><h3>stale</h3><p><code>Needs Review</code> if any revenue or AR, otherwise <code>Inactive</code>.</p><p class="why">A scrape glitch must never silently close a paying customer.</p></article>
+    <article class="kind new"><h3>new_account</h3><p>Create under the Bellhaven parent.</p><p class="why">On the site, not in the CRM.</p></article>
+    <article class="kind hum"><h3>needs_review</h3><p>Flag a weak candidate with a note.</p><p class="why">Score between 0.50 and 0.72: a person decides.</p></article>
+    <article class="kind hum"><h3>parent_conflict</h3><p>Flag the decoy parent <code>Needs Review</code>.</p><p class="why">More than one Bellhaven parent candidate.</p></article>
+  </div>
+</section>
+
+<section id="chow" class="wrap">
+  <div class="chow">
+    <div class="prose">
+      <h2>Change of ownership, by the SOP</h2>
+      <p>If an account under the wrong parent has revenue history <i>and</i> outstanding AR, billing needs it kept as it is. So it is not re-parented: a new account is created under Bellhaven, and the old one gets only <code>chow_current_account</code> pointing at it. Otherwise it is re-parented directly.</p>
+      <p>The review app shows revenue, AR, both parents and which branch applies, and warns if the proposed actions don't match. At apply time the executor reads the live account again and refuses a re-parent if both values are now positive.</p>
+      <p>In the practice data, Amberly Manor (ACC-2020) took the CHOW branch and Bellhaven of Mentor (ACC-2022) was re-parented.</p>
+    </div>
+    <div class="flow">
+      <svg viewBox="0 0 520 470" role="img" aria-labelledby="chowT">
+        <title id="chowT">CHOW decision: matched account under the wrong parent. If lifetime revenue is above zero and outstanding AR is above zero, keep the old account, create a new one under Bellhaven and set chow_current_account. Otherwise re-parent directly. Both branches are re-checked against live CRM data at apply time.</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="fill:var(--mut);stroke:none"/></marker></defs>
+        <rect class="box" x="130" y="10" width="260" height="56" rx="10"/>
+        <text class="h" x="260" y="34" text-anchor="middle">Matched account</text>
+        <text class="m" x="260" y="53" text-anchor="middle">parent is not Bellhaven</text>
+        <path d="M260 66 L260 96" marker-end="url(#ar)"/>
+        <polygon class="dia" points="260,98 400,168 260,238 120,168"/>
+        <text class="c" x="260" y="162" text-anchor="middle">revenue &gt; 0</text>
+        <text class="c" x="260" y="182" text-anchor="middle">and AR &gt; 0 ?</text>
+        <path d="M120 168 L66 168 L66 270" marker-end="url(#ar)"/><text class="lbl" x="78" y="160">yes</text>
+        <path d="M400 168 L454 168 L454 270" marker-end="url(#ar)"/><text class="lbl" x="416" y="160">no</text>
+        <rect class="yes" x="6" y="272" width="236" height="118" rx="10"/>
+        <text class="h" x="22" y="298">Keep old, create new</text>
+        <text class="m" x="22" y="322">new account under Bellhaven</text>
+        <text class="m" x="22" y="342">old account: only</text>
+        <text class="c" x="22" y="362">chow_current_account</text>
+        <text class="m" x="22" y="380">parent left as is</text>
+        <rect class="no" x="278" y="272" width="236" height="118" rx="10"/>
+        <text class="h" x="294" y="298">Re-parent directly</text>
+        <text class="m" x="294" y="322">set parent_id to Bellhaven</text>
+        <text class="m" x="294" y="342">add a note</text>
+        <path d="M124 390 L124 420 L238 420" />
+        <path d="M396 390 L396 420 L282 420" />
+        <rect class="live" x="110" y="410" width="300" height="50" rx="10"/>
+        <text class="h" x="260" y="432" text-anchor="middle">Executor re-reads live account</text>
+        <text class="m" x="260" y="450" text-anchor="middle">refuses a re-parent that now hits the guard</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="wrap">
+  <h2>Safety and idempotency</h2>
+  <p class="prose">Running it twice should be boring. Running it on a bad scrape should do nothing at all.</p>
+  <div class="guards">
+    <div><h3>Runs abort on bad input</h3><p>Fewer than 10 locations, under 50% of the last good run, or no Bellhaven parent: the run is logged as an error and nothing is stored or superseded.</p></div>
+    <div><h3>Stable proposal ids</h3><p>Ids hash kind, target and payload, without note text, so AR or score drift does not create new ones. Approved, applied and rejected items are never proposed again.</p></div>
+    <div><h3>It converges</h3><p>Pipeline, apply everything, run again: <code>new: 0</code>. Pending items the latest run no longer produces become <code>superseded</code>; <code>failed</code> ones can come back.</p></div>
+    <div><h3>One write, once</h3><p>Approval is CSRF-checked and atomically claims the proposal (pending to approved), so a double click cannot apply twice. Each step is logged, including created ids.</p></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section id="ai" class="ai" aria-labelledby="aiH">
+  <h2 id="aiH">How I used AI</h2>
+  <div class="prose"><p>I ran Claude Code as a team I directed. I set the scope and wrote the module contracts: scraper, CRM client, matcher, store and review app, executor.</p></div>
+  <ol class="timeline">
+    <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>5 builders</b><span>one per module, in parallel, against my contracts</span></li>
+    <li><div class="dots" aria-hidden="true"><i></i><i></i></div><b>2 reviewers</b><span>one for efficiency, one for correctness against the brief</span></li>
+    <li><div class="dots" aria-hidden="true"><i></i></div><b>Fixes</b><span>I triaged findings; each fix landed with a regression test</span></li>
+    <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>5 improvement rounds</b><span>re-review, tighten, re-test on the devserver</span></li>
+  </ol>
+  <h3 style="color:var(--paper)">Real bugs the reviewers caught</h3>
+  <ul class="bugs">
+    <li>AR formatted as <code>$1,200</code> slipped past the CHOW guard.</li>
+    <li>An empty scrape would have marked every account Inactive.</li>
+    <li>One account could match two locations.</li>
+    <li>A missing parent would have re-parented accounts to null.</li>
+  </ul>
+  <p class="human"><b>A person made every CRM decision.</b> My part was the scope, the contracts, triaging findings, checking output, and approving or rejecting each change myself.</p>
+  <div class="vrf">
+    <div><h3>Verified</h3><ul><li>Unit, regression and offline end-to-end tests</li><li>Full devserver demo: pipeline, apply, <code>verify_crm.py</code> exits 0, re-run gives <code>new: 0</code></li></ul></div>
+    <div><h3>Not yet verified on the live system</h3><ul><li>The server's page-size cap</li><li>Whether <code>Needs Review</code> is accepted on a parent-level account</li><li>The CRM browser URL pattern</li><li>34 locations scraped vs the 35 the site claims</li></ul></div>
+  </div>
+</section>
+</div>
+
+<section id="next" class="wrap">
+  <h2>What's next</h2>
+  <ul class="next">
+    <li><b>Resumable CHOW</b><span>The log already records each step of a partial failure.</span></li>
+    <li><b>Learn from decisions</b><span>Per-field confidence tuned by what reviewers approve and reject.</span></li>
+    <li><b>Contacts and HQ</b><span>Link community contacts and the corporate office.</span></li>
+    <li><b>Alerting</b><span>On aborted runs and an ageing review backlog.</span></li>
+    <li><b>More operators</b><span>Site selectors and parent rules moved to config.</span></li>
+    <li><b>Hosted</b><span>Postgres and a review app with login, sharing state with the scheduler.</span></li>
+  </ul>
 </section>
 </main>
 
-<footer><div class="wrap">Bellhaven CRM reconciliation &middot; The demo data is fake (devserver seed); approvals are disabled in the demo.</div></footer>
-
-<script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-mermaid.initialize({ startOnLoad: true, theme: "neutral" });
-</script>
+<footer>
+  <div class="wrap">
+    <p>Bellhaven CRM reconciliation. The demo runs on fake devserver seed data, and approvals are disabled in it.</p>
+    <nav aria-label="Links"><a href="demo/index.html">Review demo</a><a href="https://github.com/kadomius-AI/bellhaven-sync">Source on GitHub</a></nav>
+  </div>
+</footer>
 </body>
 </html>
-
-<!-- deployed 2026-12-03 -->

@@ -1,75 +1,156 @@
-<!doctype html><html><head><meta charset=utf-8><title>Bellhaven review (read-only demo)</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f5f8;color:#1d2330}
-header{background:#1d2330;color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center}
-header a{color:#cfd6e4;text-decoration:none;font-weight:600}header a.brand{color:#fff;font-size:17px}header a:hover{color:#fff}
-main{padding:20px 24px;max-width:1300px;margin:0 auto}table{border-collapse:collapse;width:100%;background:#fff}
-td,th{border-bottom:1px solid #e3e6ea;padding:7px 9px;text-align:left;vertical-align:top;font-size:14px}
-th{background:#eef0f3;font-weight:600}th a{color:inherit}tr.row:hover{background:#f7f9ff}
-.badge{padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
-.hi{background:#d4f5dd;color:#11602b}.mid{background:#fff0c2;color:#7a5a00}.lo{background:#fbd5d5;color:#8a1c1c}
-.st-pending{background:#e3e8ff;color:#2a3a8c}.st-applied{background:#d4f5dd;color:#11602b}.st-failed{background:#fbd5d5;color:#8a1c1c}
-.st-rejected,.st-superseded{background:#e6e6e6;color:#555}.st-approved{background:#fff0c2;color:#7a5a00}
-.k-fix{background:#dbeafe;color:#1e40af}.k-chow{background:#fde68a;color:#78350f}.k-dup{background:#ede9fe;color:#5b21b6}
-.k-new{background:#d1fae5;color:#065f46}.k-stale{background:#e5e7eb;color:#374151}.k-rev{background:#ffedd5;color:#9a3412}
-.k-par{background:#fee2e2;color:#991b1b}.k-ok{background:#f0fdf4;color:#166534}.k-unknown{background:#eee;color:#333}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:14px;margin-bottom:16px}
-.card h3{margin:0 0 10px;font-size:15px}.diff{background:#fff4c4}.same{color:#888}.old{color:#8a1c1c;text-decoration:line-through}.new{color:#11602b;font-weight:600}
-pre{background:#f0f2f5;padding:8px;overflow:auto;font-size:12px;border-radius:4px}
-.sop{background:#fff7e6;border-left:4px solid #e0a000;padding:8px 12px}.err{background:#fde2e2;border-left:4px solid #c22}
-.ok{border-left:4px solid #1a7f37}.flash{background:#e3f2ff;padding:10px 14px;margin-bottom:12px;border-radius:6px}
-button{padding:7px 14px;cursor:pointer;border-radius:5px;border:1px solid #c8ccd4;background:#fff;font-weight:600}
-.approve{background:#1a7f37;color:#fff;border:0}.reject{background:#b42318;color:#fff;border:0}
-.tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:10px 16px;min-width:110px}
-.tile .n{font-size:24px;font-weight:700}.tile .l{font-size:12px;color:#5b6475;text-transform:uppercase;letter-spacing:.04em}
-.chips a{display:inline-block;margin:0 6px 6px 0;text-decoration:none;color:inherit}.chips a.sel .badge{outline:2px solid #1d2330}
-.muted{color:#5b6475;font-size:13px}kbd{background:#eef0f3;border:1px solid #c8ccd4;border-radius:3px;padding:0 5px;font-size:12px}
-.check{font-weight:700}.yes{color:#11602b}.no{color:#8a1c1c}.branch{font-size:16px;font-weight:700;margin:6px 0}
-ol.steps li{margin-bottom:8px}input,textarea{font:inherit;padding:5px;border:1px solid #c8ccd4;border-radius:4px;width:100%;margin:4px 0}
-.nav{display:flex;justify-content:space-between;align-items:center}</style></head><body><div style="background:#fff4c4;border-bottom:1px solid #e0c060;padding:10px 24px;font-size:14px"><b>Read-only demo on fake data &mdash; approvals are disabled.</b> Generated from the bundled practice dataset (devserver seed), not the live CRM. <a href="../index.html">&larr; Back to the project page</a></div>
-<header><a class=brand href="index.html">Bellhaven CRM reconciliation</a><a href="index.html">Queue</a><a href="history.html">Audit history</a></header><main>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><title>Bellhaven review (read-only demo)</title><style>
+:root{--bg:#f6f7fb;--surface:#fff;--surface-2:#f9fafc;--border:#e6e8ef;--border-strong:#d5d9e3;--text:#0f172a;--text-2:#475569;--text-3:#64748b;
+--accent:#4f46e5;--accent-2:#4338ca;--accent-soft:#eef2ff;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;--warn:#a16207;--warn-soft:#fef3c7;
+--radius:14px;--radius-sm:8px;--shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06);--shadow-lg:0 10px 30px rgba(15,23,42,.10);
+--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+--k-fix:#2563eb;--k-chow:#d97706;--k-dup:#7c3aed;--k-new:#059669;--k-stale:#64748b;--k-rev:#ea580c;--k-par:#dc2626;--k-ok:#16a34a;--k-unknown:#64748b}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#121829;--surface-2:#0f1424;--border:#232b42;--border-strong:#2f3852;--text:#e6e9f2;--text-2:#b4bccf;--text-3:#8b94a9;
+--accent:#818cf8;--accent-2:#a5b4fc;--accent-soft:#1e2346;--ok:#4ade80;--ok-soft:#10301f;--bad:#f87171;--bad-soft:#3a1517;--warn:#fbbf24;--warn-soft:#3a2a0b;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-lg:0 10px 30px rgba(0,0,0,.4);
+--k-fix:#60a5fa;--k-chow:#fbbf24;--k-dup:#a78bfa;--k-new:#34d399;--k-stale:#94a3b8;--k-rev:#fb923c;--k-par:#f87171;--k-ok:#4ade80;--k-unknown:#94a3b8}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-2);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
+background:color-mix(in srgb,var(--surface) 82%,transparent);border-bottom:1px solid var(--border)}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--text);letter-spacing:-.01em}.brand:hover{color:var(--text);text-decoration:none}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;box-shadow:0 2px 8px rgba(99,102,241,.35)}
+nav.links{display:flex;gap:4px}nav.links a{color:var(--text-2);font-weight:500;padding:6px 12px;border-radius:8px}nav.links a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.runstat{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);border:1px solid var(--border);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none}.dot.ok{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}.dot.run{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+main{padding:28px;max-width:1280px;margin:0 auto}
+h1,h2,h3{letter-spacing:-.015em;margin:0}h1{font-size:26px;font-weight:700}h2{font-size:22px;font-weight:700}h3{font-size:15px;font-weight:650}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}.sub{color:var(--text-3);margin:4px 0 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card>h3{margin-bottom:14px;display:flex;align-items:center;gap:8px}.card h3 .count{color:var(--text-3);font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols>.card{margin-bottom:18px}
+.tbl-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:auto;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+td,th{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}tr:last-child>td{border-bottom:0}
+th{background:var(--surface-2);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);position:sticky;top:0}
+th a{color:inherit}tr.row{transition:background .12s}tr.row:hover{background:var(--accent-soft)}
+.card table td,.card table th{padding:8px 10px}.kv td:first-child{color:var(--text-3);width:40%}
+.mono,code,pre,.id{font-family:var(--mono);font-size:12.5px}.id{font-weight:600}
+pre{background:var(--surface-2);border:1px solid var(--border);padding:12px;overflow:auto;border-radius:var(--radius-sm);margin:8px 0 0;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.5;border:1px solid transparent}
+.badge.kind{color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,transparent);border-color:color-mix(in srgb,var(--kc) 25%,transparent)}
+.badge.kind::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kc)}
+.k-fix{--kc:var(--k-fix)}.k-chow{--kc:var(--k-chow)}.k-dup{--kc:var(--k-dup)}.k-new{--kc:var(--k-new)}.k-stale{--kc:var(--k-stale)}.k-rev{--kc:var(--k-rev)}.k-par{--kc:var(--k-par)}.k-ok{--kc:var(--k-ok)}.k-unknown{--kc:var(--k-unknown)}
+.st-applying{background:var(--warn-soft);color:var(--warn)}.st-pending{background:var(--accent-soft);color:var(--accent)}.st-applied{background:var(--ok-soft);color:var(--ok)}.st-failed{background:var(--bad-soft);color:var(--bad)}
+.st-rejected,.st-superseded{background:var(--surface-2);color:var(--text-3);border-color:var(--border)}.st-approved{background:var(--warn-soft);color:var(--warn)}
+.meter{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text-2)}
+.meter .bar{width:64px;height:6px;border-radius:999px;background:var(--border);overflow:hidden}.meter .fill{display:block;height:100%;border-radius:999px}
+.meter.hi .fill{background:#22c55e}.meter.mid .fill{background:#f59e0b}.meter.lo .fill{background:#ef4444}.meter.na{color:var(--text-3)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.tile{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);color:inherit;transition:transform .12s,box-shadow .12s}
+a.tile:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);text-decoration:none;color:inherit}
+.tile .n{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:6px}.tile .l{font-size:11.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tile.wide{grid-column:span 2}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chips .lbl{font-size:12px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.chips a{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:12.5px}
+.chips a:hover{border-color:var(--border-strong);text-decoration:none}.chips a.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.chips b{color:var(--text);padding-right:4px}
+.filters{display:flex;align-items:center;gap:8px;color:var(--text-3);font-size:13px}
+select,input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:7px 10px}
+input,textarea{width:100%;margin:4px 0 10px}select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+button{font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);transition:filter .12s,transform .05s}
+button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}
+.approve{background:#16a34a;color:#fff;border-color:#15803d}.reject{background:#dc2626;color:#fff;border-color:#b91c1c}.approve:hover,.reject:hover{filter:brightness(1.07)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.flash{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text);padding:12px 16px;margin-bottom:18px;border-radius:var(--radius-sm)}
+.muted{color:var(--text-3);font-size:13px}kbd{font-family:var(--mono);background:var(--surface);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:11.5px;color:var(--text-2)}
+.empty{text-align:center;padding:48px 20px;color:var(--text-3)}.empty .ic{font-size:30px;display:block;margin-bottom:8px;opacity:.7}.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+.diff-tbl td{font-family:var(--mono);font-size:12.5px}.diff-tbl td.f{font-family:var(--font);font-weight:600;color:var(--text-2)}
+tr.diff>td{background:color-mix(in srgb,var(--warn-soft) 55%,transparent)}
+.old{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px;background:var(--bad-soft);padding:1px 5px;border-radius:4px}
+.new{color:var(--ok);font-weight:600;background:var(--ok-soft);padding:1px 5px;border-radius:4px}.same{color:var(--text-3)}
+.acct{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}.acct:first-of-type{margin-top:0}
+.sop{background:linear-gradient(180deg,color-mix(in srgb,var(--warn-soft) 70%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--k-chow) 35%,transparent);border-left:4px solid var(--k-chow)}
+p.sop{padding:12px 16px;border-radius:var(--radius-sm)}
+.err{background:var(--bad-soft);border-left:4px solid var(--bad)}.ok{border-left:4px solid var(--ok)}
+.chow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}.metric .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);font-weight:600}
+.metric .v{font-size:18px;font-weight:700;margin-top:2px;font-family:var(--mono)}
+.check{font-weight:600;font-size:12.5px}.yes{color:var(--ok)}.no{color:var(--bad)}
+.branch{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:4px 0 6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+ul.checks{list-style:none;padding:0;margin:0 0 14px}ul.checks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--border)}ul.checks li:last-child{border-bottom:0}
+.ci{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);margin-top:1px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border)}ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px;display:grid;place-items:center}
+ol.steps li.muted::before{display:none}
+details summary{cursor:pointer;color:var(--text-3);font-size:12.5px;margin-top:6px}details summary:hover{color:var(--accent)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.nav p{margin:0}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--text-2);margin:0 0 18px}.meta b{font-family:var(--mono);font-weight:600;color:var(--text)}
+.summary{font-size:15px;color:var(--text)}
+.stack{min-width:0}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.chow-grid{grid-template-columns:1fr}.top-in{padding:10px 16px;gap:14px;flex-wrap:wrap}main{padding:18px 14px}.runstat{margin-left:0}.tile.wide{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style id=demo-css>
+.demo-banner{position:sticky;top:0;z-index:100;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+ justify-content:space-between;background:#1f2937;color:#f9fafb;padding:9px 24px;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;
+ box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.demo-banner b{color:#fde68a}.demo-banner a{color:#93c5fd;text-decoration:none;font-weight:600}.demo-banner a:hover{text-decoration:underline}
+.demo-banner .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-right:8px;vertical-align:middle}
+.demo-tour{margin:16px 0;padding:14px 18px;border:1px solid #c7d2fe;background:linear-gradient(180deg,#eef2ff,#f8faff);border-radius:10px}
+.demo-tour h3{margin:0 0 8px;font-size:15px}.demo-tour ol{margin:0;padding-left:20px}.demo-tour li{margin:5px 0}
+.demo-tour .hint{color:#5b6475;font-size:13px;margin:8px 0 0}
+.demo-disabled{margin:16px 0;padding:14px 18px;border:2px dashed #d1d5db;border-radius:10px;background:#f9fafb;color:#4b5563}
+.demo-disabled h3{margin:0 0 6px;font-size:15px;color:#374151}.demo-disabled .btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.demo-disabled .btn{display:inline-block;padding:7px 14px;border-radius:6px;border:1px solid #d1d5db;background:#e5e7eb;color:#9ca3af;
+ font-weight:600;cursor:not-allowed;user-select:none}
+.demo-nolink{color:inherit}
+</style></head><body><div class=demo-banner role=note><span><span class=dot></span><b>Read-only demo</b> &middot; fake practice data &middot; approvals disabled</span><a href="../index.html">&larr; Back to the project page</a></div>
+<header class=top><div class=top-in><a class=brand href="index.html"><span class=logo aria-hidden=true>B</span>Bellhaven Sync</a>
+<nav class=links aria-label=Primary><a href="index.html">Queue</a><a href="history.html">Audit history</a></nav>
+<div class=runstat title="Last pipeline run"><span class="dot ok"></span>Last run <b class=mono>2026-12-03T19:26:24+00:00</b> &middot; ok</div>
+</div></header><main>
 
 
 
 
-<div class=nav><p><a href="index.html">&larr; queue</a></p><p class=muted>
-<a href="proposal-c2c12876f1628daa.html" id=prev>&larr; prev pending</a> <kbd>k</kbd>
 
- </p></div>
-<h2>#f920d858572964d4 <span class="badge k-rev" title="Low-confidence match, flag for a human">Needs review</span> <span class="badge st-pending">pending</span>
-<span class="badge lo">confidence 59%</span></h2>
-<p>Location <b>bellhaven zanesville|43701</b> &middot; Account <b>ACC-2050</b>
- &middot; <span>Open in CRM browser</span></p>
-<div class=card><b>Summary:</b> Low-confidence match &#39;Bellhaven of Zanesville&#39; ~ ACC-2050 &#39;Zanesville Care Center&#39; (0.594)</div>
+
+<div class=nav><p><a href="index.html">&larr; Back to queue</a></p><p class=muted>
+<a href="proposal-c2c12876f1628daa.html" id=prev>&larr; prev pending</a> <kbd>k</kbd></p></div>
+<div class=title-row><h1><span class=mono>#f920d858572964d4</span></h1><span class="badge kind k-rev" title="Low-confidence match, flag for a human">Needs review</span> <span class="badge st-pending">pending</span>
+<span class=muted>confidence</span> <span class="meter lo" title="confidence 59%"><span class=bar role=meter aria-valuemin=0 aria-valuemax=100 aria-valuenow="59" aria-label=confidence><span class=fill style="width:59%"></span></span>59%</span></div>
+<p class=meta><span>Location <b>bellhaven zanesville|43701</b></span><span>Account <b>ACC-2050</b></span>
+<span class=demo-nolink>Open in CRM browser &#8599;</span></p>
+<div class=card><div class=summary>Low-confidence match &#39;Bellhaven of Zanesville&#39; ~ ACC-2050 &#39;Zanesville Care Center&#39; (0.594)</div></div>
 
 
 
 <div class=card><h3>What will change</h3>
-<p><b>Account ACC-2050 — Zanesville Care Center</b> <span>open in CRM</span></p>
-<table><tr><th>Field</th><th>Before (CRM now)</th><th>After</th></tr>
-<tr class="diff"><td>note</td><td class="old"></td><td class="new">Reconciliation: possible match for website location &#39;Bellhaven of Zanesville&#39; (below match threshold); a new account was also proposed. Verify which is correct.</td></tr><tr class="diff"><td>status</td><td class="old">Active</td><td class="new">Needs Review</td></tr></table>
+<div class=acct><b>Account ACC-2050 — Zanesville Care Center</b><span class=demo-nolink>open in CRM &#8599;</span></div>
+<div class=tbl-wrap style="box-shadow:none"><table class=diff-tbl><thead><tr><th>Field</th><th>Before (CRM now)</th><th>After</th></tr></thead><tbody>
+<tr class="diff"><td class=f>note</td><td><span class="old"></span></td><td><span class="new">Reconciliation: possible match for website location &#39;Bellhaven of Zanesville&#39; (below match threshold); a new account was also proposed. Verify which is correct.</span></td></tr><tr class="diff"><td class=f>status</td><td><span class="old">Active</span></td><td><span class="new">Needs Review</span></td></tr></tbody></table></div>
 </div>
 
 
 
 
-<div class=cols><div class=card><h3>Evidence and reasoning</h3>
-<ul><li>best unassigned candidate, score 0.59 is below match threshold 0.72</li><li>a new account is proposed separately - approve whichever is correct</li><li>street number differs (3300 in CRM vs 3100 on website)</li><li>street similarity 0.46 (&#39;3300 Maple Ave&#39; vs &#39;3100 Maple Ave&#39;)</li><li>zip 43701 matches</li><li>city &#39;Zanesville&#39; matches</li><li>name similarity 0.74 (&#39;Zanesville Care Center&#39; vs &#39;Bellhaven of Zanesville&#39;)</li><li>website care offerings: assisted living (no care field in CRM)</li><li>score via weighted sum</li></ul>
-<b>Match scores</b><table><tr><td>address</td><td>0.464</td></tr><tr><td>breakdown</td><td>{"address": 0.209, "name": 0.185, "phone": 0.0, "website": 0.0, "zip": 0.2}</td></tr><tr><td>campus_guard</td><td>False</td></tr><tr><td>care_overlap</td><td>None</td></tr><tr><td>city_match</td><td>True</td></tr><tr><td>name</td><td>0.741</td></tr><tr><td>phone</td><td>0.0</td></tr><tr><td>rule</td><td>weighted sum</td></tr><tr><td>street_number_mismatch</td><td>True</td></tr><tr><td>website</td><td>0.0</td></tr><tr><td>zip_match</td><td>True</td></tr></table>
-<b>Field diffs (website vs CRM)</b><table><tr><th>Field</th><th>Website</th><th>CRM</th></tr>
-<tr class=diff><td>address</td><td>3100 Maple Ave</td><td>3300 Maple Ave</td></tr><tr class=diff><td>name</td><td>Bellhaven of Zanesville</td><td>Zanesville Care Center</td></tr></table></div>
-<div class=card><h3>Revenue / AR</h3><table><tr><td>crm.lifetime_revenue</td><td>$40,000.00</td></tr><tr><td>crm.outstanding_ar</td><td>$0.00</td></tr></table></div></div>
+<div class=cols><div class="card stack"><h3>Evidence and reasoning</h3>
+<ul class=checks><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>best unassigned candidate, score 0.59 is below match threshold 0.72</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>a new account is proposed separately - approve whichever is correct</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>street number differs (3300 in CRM vs 3100 on website)</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>street similarity 0.46 (&#39;3300 Maple Ave&#39; vs &#39;3100 Maple Ave&#39;)</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>zip 43701 matches</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>city &#39;Zanesville&#39; matches</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>name similarity 0.74 (&#39;Zanesville Care Center&#39; vs &#39;Bellhaven of Zanesville&#39;)</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>website care offerings: assisted living (no care field in CRM)</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>score via weighted sum</span></li></ul>
+<h3 style="margin:6px 0 8px">Match scores</h3><table class=kv><tr><td>address</td><td class=mono>0.464</td></tr><tr><td>breakdown</td><td class=mono>{"address": 0.209, "name": 0.185, "phone": 0.0, "website": 0.0, "zip": 0.2}</td></tr><tr><td>campus_guard</td><td class=mono>False</td></tr><tr><td>care_overlap</td><td class=mono>None</td></tr><tr><td>city_match</td><td class=mono>True</td></tr><tr><td>name</td><td class=mono>0.741</td></tr><tr><td>phone</td><td class=mono>0.0</td></tr><tr><td>rule</td><td class=mono>weighted sum</td></tr><tr><td>street_number_mismatch</td><td class=mono>True</td></tr><tr><td>website</td><td class=mono>0.0</td></tr><tr><td>zip_match</td><td class=mono>True</td></tr></table>
+<h3 style="margin:14px 0 8px">Field diffs (website vs CRM)</h3><table class=diff-tbl><thead><tr><th>Field</th><th>Website</th><th>CRM</th></tr></thead><tbody>
+<tr class=diff><td class=f>address</td><td><span class="new">3100 Maple Ave</span></td><td><span class="old">3300 Maple Ave</span></td></tr><tr class=diff><td class=f>name</td><td><span class="new">Bellhaven of Zanesville</span></td><td><span class="old">Zanesville Care Center</span></td></tr></tbody></table></div>
+<div class="card stack"><h3>Revenue / AR</h3><table class=kv><tr><td class=mono>crm.lifetime_revenue</td><td class=mono><b>$40,000.00</b></td></tr><tr><td class=mono>crm.outstanding_ar</td><td class=mono><b>$0.00</b></td></tr></table></div></div>
 
-<div class=cols><div class=card><h3>Website record</h3>
-<table><tr class="diff"><td>address</td><td>3100 Maple Ave</td></tr><tr class=""><td>administrator</td><td>Kara Long</td></tr><tr class=""><td>care_offerings</td><td>[&#39;Assisted Living&#39;]</td></tr><tr class=""><td>city</td><td>Zanesville</td></tr><tr class="diff"><td>name</td><td>Bellhaven of Zanesville</td></tr><tr class=""><td>phone</td><td>(740) 452-3100</td></tr><tr class=""><td>state</td><td>OH</td></tr><tr class=""><td>url</td><td>http://devserver.test/communities/bellhaven-of-zanesville</td></tr><tr class=""><td>zip</td><td>43701</td></tr></table>
-</div><div class=card><h3>CRM record</h3>
-<table><tr class=""><td>chow_current_account</td><td>None</td></tr><tr class=""><td>city</td><td>Zanesville</td></tr><tr class=""><td>duplicate_of_account</td><td>None</td></tr><tr class=""><td>id</td><td>ACC-2050</td></tr><tr class=""><td>lifetime_revenue</td><td>40000</td></tr><tr class="diff"><td>name</td><td>Zanesville Care Center</td></tr><tr class=""><td>note</td><td></td></tr><tr class=""><td>outstanding_ar</td><td>0</td></tr><tr class=""><td>parent_id</td><td>ACC-1003</td></tr><tr class=""><td>phone</td><td></td></tr><tr class=""><td>state</td><td>OH</td></tr><tr class=""><td>status</td><td>Active</td></tr><tr class=""><td>street</td><td>3300 Maple Ave</td></tr><tr class=""><td>website</td><td></td></tr><tr class=""><td>zip</td><td>43701</td></tr></table>
+<div class=cols><div class="card stack"><h3>Website record</h3>
+<table class=kv><tr class="diff"><td>address</td><td class=mono>3100 Maple Ave</td></tr><tr class=""><td>administrator</td><td class=mono>Kara Long</td></tr><tr class=""><td>care_offerings</td><td class=mono>[&#39;Assisted Living&#39;]</td></tr><tr class=""><td>city</td><td class=mono>Zanesville</td></tr><tr class="diff"><td>name</td><td class=mono>Bellhaven of Zanesville</td></tr><tr class=""><td>phone</td><td class=mono>(740) 452-3100</td></tr><tr class=""><td>state</td><td class=mono>OH</td></tr><tr class=""><td>url</td><td class=mono>http://devserver.test/communities/bellhaven-of-zanesville</td></tr><tr class=""><td>zip</td><td class=mono>43701</td></tr></table>
+</div><div class="card stack"><h3>CRM record</h3>
+<table class=kv><tr class=""><td>chow_current_account</td><td class=mono>None</td></tr><tr class=""><td>city</td><td class=mono>Zanesville</td></tr><tr class=""><td>duplicate_of_account</td><td class=mono>None</td></tr><tr class=""><td>id</td><td class=mono>ACC-2050</td></tr><tr class=""><td>lifetime_revenue</td><td class=mono>40000</td></tr><tr class="diff"><td>name</td><td class=mono>Zanesville Care Center</td></tr><tr class=""><td>note</td><td class=mono></td></tr><tr class=""><td>outstanding_ar</td><td class=mono>0</td></tr><tr class=""><td>parent_id</td><td class=mono>ACC-1003</td></tr><tr class=""><td>phone</td><td class=mono></td></tr><tr class=""><td>state</td><td class=mono>OH</td></tr><tr class=""><td>status</td><td class=mono>Active</td></tr><tr class=""><td>street</td><td class=mono>3300 Maple Ave</td></tr><tr class=""><td>website</td><td class=mono></td></tr><tr class=""><td>zip</td><td class=mono>43701</td></tr></table>
 </div></div>
 
-<div class=card><h3>Steps that run on approve (1)</h3>
-<ol class=steps><li>Update account ACC-2050: status → Needs Review — [update] PATCH /accounts/ACC-2050<details><summary class=muted>JSON body</summary><pre>{
+<div class=card><h3>Steps that run on approve <span class=count>(1)</span></h3>
+<ol class=steps><li>Update account ACC-2050: status → Needs Review — [update] PATCH /accounts/ACC-2050<details><summary>JSON body</summary><pre>{
   &#34;note&#34;: &#34;Reconciliation: possible match for website location &#39;Bellhaven of Zanesville&#39; (below match threshold); a new account was also proposed. Verify which is correct.&#34;,
   &#34;status&#34;: &#34;Needs Review&#34;
 }</pre></details></li></ol></div>
 
-<div class="card" style="border-left:4px solid #e0a000"><b>Read-only demo on fake data &mdash; approvals are disabled.</b> In the real app, Approve &amp; apply and Reject (reason required) forms appear here.</div>
-<script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var g=function(i){var el=document.getElementById(i);if(el)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script></main></body></html>
+<div class=demo-disabled><h3>Reviewer decision (disabled in this demo)</h3><div>In the live app the reviewer enters their name and an optional note, then either <b>approves</b> (the steps above run against the CRM and the result is logged) or <b>rejects</b> (a reason is required and nothing changes in the CRM).</div><div class=btns><span class=btn aria-disabled=true>Approve and apply</span><span class=btn aria-disabled=true>Approve &amp; next &rarr;</span><span class=btn aria-disabled=true>Reject</span></div></div>
+</main><script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;var g=function(i){var el=document.getElementById(i);if(el&&el.href)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script></body></html>
