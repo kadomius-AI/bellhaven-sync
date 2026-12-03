@@ -9,206 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F2F5F9; --card:#FFFFFF; --ink:#14213A; --mut:#55627A; --line:#D5DCE6;
-  --site:#2F5BD3; --crm:#7A4FC9; --ok:#0E7A5F; --ok-bg:#DDF3EA; --hold:#A8570B; --hold-bg:#FBEBD5;
-  --diff:#FFE7A3; --code:#E7ECF3;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root{
-  --paper:#0F1828; --card:#162236; --ink:#E6ECF5; --mut:#9AA8BE; --line:#2A3A55;
-  --site:#7EA2FF; --crm:#B99BF2; --ok:#4FD1A5; --ok-bg:#12382F; --hold:#F2B15E; --hold-bg:#3A2A12;
-  --diff:#5A4A12; --code:#1F2D45;
-}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--site);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--site);outline-offset:3px;border-radius:4px}
-code{font:500 .86em var(--mono);background:var(--code);padding:.1em .4em;border-radius:4px;white-space:nowrap}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-.prose{max-width:68ch}
-h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;margin:0}
-h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;margin-bottom:.6em}
-h3{font-size:1.2rem;font-weight:700;margin-bottom:.35em}
-section{padding:88px 0 0}
-section.wrap{padding-top:96px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
-
-/* top bar */
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:.95rem}
-.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand svg{flex:none}
-.bar nav{display:flex;gap:22px;flex-wrap:wrap}
-.bar nav a{color:var(--mut);text-decoration:none}.bar nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:40px 0 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
-.hero .lede{font-size:1.2rem;color:var(--mut);max-width:34em;margin:22px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn:hover{transform:translateY(-1px)}
-.stats{display:flex;gap:0;margin:40px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
-.stats li{flex:1;padding:14px 18px 0 0}
-.stats b{display:block;font:800 2.2rem/1 var(--display);letter-spacing:-.03em}
-.stats span{font-size:.9rem;color:var(--mut)}
-
-/* the reconcile card: signature element */
-.recon{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px rgba(20,33,58,.35)}
-.recon .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rec{border-radius:12px;padding:14px 14px 12px;font:400 .84rem/1.55 var(--mono);border:1.5px solid}
-.rec.site{border-color:var(--site)}.rec.crm{border-color:var(--crm)}
-.rec h4{margin:0 0 8px;gap:8px;flex-wrap:wrap;font:600 .8rem var(--body);display:flex;justify-content:space-between}
-.rec.site h4{color:var(--site)}.rec.crm h4{color:var(--crm)}
-.rec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
-.rec dt{color:var(--mut)}.rec dd{margin:0;overflow-wrap:anywhere}
-mark{background:var(--diff);color:inherit;border-radius:3px;padding:0 2px}
-.signals{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.chip{font:500 .78rem var(--mono);padding:3px 9px;border-radius:999px;background:var(--code)}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.hold{background:var(--hold-bg);color:var(--hold)}
-.meter{height:10px;border-radius:999px;background:var(--code);position:relative;margin:8px 0 6px}
-.meter i{position:absolute;inset:0 auto 0 0;width:80%;border-radius:inherit;background:var(--ok);transform-origin:left;animation:fill 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
-.meter .t{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.meter .t::after{content:attr(data-l);position:absolute;top:16px;left:-14px;font:500 .7rem var(--mono);color:var(--mut)}
-@keyframes fill{from{transform:scaleX(0)}}
-.verdict{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:22px;padding-top:14px;border-top:1px dashed var(--line)}
-.verdict b{font:800 1.6rem var(--display)}
-.stamp{font:600 .85rem var(--body);padding:6px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok)}
-
-.honest{display:flex;gap:12px;align-items:flex-start;background:var(--hold-bg);color:var(--ink);border-radius:12px;padding:14px 18px;margin:36px 0 0;font-size:.97rem}
-.honest svg{flex:none;margin-top:3px;color:var(--hold)}
-
-/* pipeline */
-.pipe{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin-top:28px;overflow-x:auto}
-.pipe svg{display:block;min-width:820px;width:100%;height:auto}
-.pipe .n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
-.pipe .n.key rect{stroke:var(--ink);stroke-width:2}
-.pipe .n.gate rect{fill:var(--ok-bg);stroke:var(--ok)}
-.pipe text{fill:var(--ink);font:600 14px var(--body)}
-.pipe text.s{fill:var(--mut);font:400 12px var(--body)}
-.pipe .e{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1.6s linear infinite}
-.pipe .e.w{stroke:var(--ok);stroke-width:2.2}
-.pipe .zone{fill:none;stroke:var(--line);stroke-dasharray:3 4}
-.pipe text.z{fill:var(--mut);font:500 12px var(--mono)}
-@keyframes flow{to{stroke-dashoffset:-22}}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 32px;margin-top:26px}
-.legend p{margin:0;font-size:.97rem;color:var(--mut)}.legend b{color:var(--ink)}
-
-/* matching worked example */
-.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
-.steps>li{padding:18px 20px 0 0;border-right:1px solid var(--line);margin-right:20px}
-.steps>li:last-child{border:0;margin:0}
-.steps .k{font:800 1rem var(--display);color:var(--mut)}
-.steps h3{margin-top:4px}
-.steps p{font-size:.95rem;color:var(--mut);margin:.3em 0}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-td,th{text-align:left;padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}td.n{text-align:right;font-family:var(--mono)}
-.rules{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 36px}
-.rules p{margin:0;font-size:.97rem}
-
-/* classification */
-.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
-.kind{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,var(--ink));border-radius:10px;padding:16px 18px}
-.kind h3{font:500 1rem var(--mono);letter-spacing:0;color:var(--c)}
-.kind p{margin:.4em 0 0;font-size:.93rem}
-.kind .why{color:var(--mut)}
-.kind.fix{--c:var(--site)}.kind.rep{--c:var(--crm)}.kind.dup{--c:var(--mut)}.kind.new{--c:var(--ok)}.kind.hum{--c:var(--hold)}
-
-/* CHOW */
-.chow{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;margin-top:10px}
-.flow svg{width:100%;height:auto;display:block}
-.flow .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.flow .dia{fill:var(--hold-bg);stroke:var(--hold);stroke-width:1.6}
-.flow .yes{fill:var(--card);stroke:var(--crm);stroke-width:2}
-.flow .no{fill:var(--card);stroke:var(--ok);stroke-width:2}
-.flow .live{fill:var(--ok-bg);stroke:var(--ok);stroke-width:1.5;stroke-dasharray:4 3}
-.flow text{fill:var(--ink);font:500 13.5px var(--body)}
-.flow text.h{font:700 14.5px var(--display)}
-.flow text.m{fill:var(--mut);font:400 12.5px var(--body)}
-.flow text.c{font:500 12px var(--mono)}
-.flow path{fill:none;stroke:var(--mut);stroke-width:1.6}
-.flow .lbl{font:600 12px var(--body);fill:var(--mut)}
-
-/* safety */
-.guards{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:28px;border-top:1.5px solid var(--ink)}
-.guards>div{padding:22px 28px 22px 0;border-bottom:1px solid var(--line)}
-.guards>div:nth-child(odd){border-right:1px solid var(--line)}
-.guards>div:nth-child(even){padding-left:28px}
-.guards p{margin:0;color:var(--mut);font-size:.97rem}
-
-/* AI */
-.ai{background:var(--ink);color:var(--paper);border-radius:24px;padding:56px 48px;margin-top:88px}
-.ai h2{color:var(--paper)}
-.ai .prose p{color:color-mix(in srgb,var(--paper) 82%,transparent)}
-.ai a{color:inherit}
-.ai code{background:color-mix(in srgb,var(--paper) 16%,transparent);color:var(--paper)}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0;list-style:none;padding:0;counter-reset:t}
-.timeline li{border-top:3px solid color-mix(in srgb,var(--paper) 30%,transparent);padding-top:14px;font-size:.95rem}
-.timeline li:last-child{border-color:var(--ok)}
-.timeline b{display:block;font:800 1.5rem var(--display);margin-bottom:4px}
-.timeline span{color:color-mix(in srgb,var(--paper) 72%,transparent)}
-.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--paper);opacity:.85}
-.bugs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;padding:0;list-style:none;margin:0}
-.bugs li{padding-left:18px;position:relative;font-size:.97rem}
-.bugs li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--hold)}
-.human{margin-top:30px;padding:18px 22px;border-radius:12px;border:1.5px solid var(--ok);font-size:1.02rem}
-.vrf{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;font-size:.95rem}
-.vrf h3{color:var(--paper);font-size:1.05rem}
-.vrf ul{margin:0;padding-left:1.1em}.vrf li{color:color-mix(in srgb,var(--paper) 78%,transparent)}
-
-.next{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;margin-top:22px;padding:0;list-style:none}
-.next li{border-top:1px solid var(--line);padding-top:12px;font-size:.97rem}
-.next b{display:block}
-.next span{color:var(--mut)}
-
-footer{margin-top:96px;border-top:1.5px solid var(--ink);padding:28px 0 48px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline}
-footer p{margin:0;color:var(--mut);font-size:.92rem;max-width:52ch}
-footer nav{display:flex;gap:20px;font-weight:600}
-
-@media (max-width:920px){
-  .hero,.chow{grid-template-columns:1fr;gap:36px}
-  .steps{grid-template-columns:1fr 1fr;row-gap:24px}
-  .steps>li:nth-child(2){border-right:0;margin-right:0}
-  .timeline{grid-template-columns:1fr 1fr}
-  .next{grid-template-columns:1fr 1fr}
-}
-@media (max-width:600px){
-  .wrap{padding:0 18px}
-  section,section.wrap{padding-top:64px}
-  .bar nav{display:none}
-  .stats{flex-wrap:wrap}.stats li{flex:1 1 45%;padding-bottom:12px}
-  .recon{padding:14px}.recon .row{grid-template-columns:1fr}
-  .steps,.guards,.bugs,.vrf,.next,.timeline{grid-template-columns:1fr}
-  .steps>li{border-right:0;margin-right:0}
-  .guards>div,.guards>div:nth-child(even){padding:18px 0;border-right:0}
-  .ai{padding:36px 22px;border-radius:18px;margin-top:64px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<header class="bar">
-  <a class="brand" href="#top" aria-label="Bellhaven CRM reconciliation, top of page">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    bellhaven-sync
-  </a>
-  <nav aria-label="Sections">
-    <a href="#pipeline">Pipeline</a><a href="#matching">Matching</a><a href="#kinds">Proposals</a><a href="#chow">CHOW</a><a href="#safety">Safety</a><a href="#ai">AI use</a>
-  </nav>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bellhaven CRM reconciliation, top of page">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      bellhaven-sync
+    </a>
+    <nav aria-label="Sections">
+      <a href="#pipeline">Pipeline</a><a href="#matching">Matching</a><a href="#kinds">Proposals</a><a href="#chow">CHOW</a><a href="#safety">Safety</a><a href="#ai">AI use</a>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
-</div>
 
 <main id="main">
 <div class="wrap" id="top">
@@ -218,26 +36,27 @@ footer nav{display:flex;gap:20px;font-weight:600}
       <p class="lede">A daily pipeline compares Bellhaven's public locations site with the CRM and proposes each fix with its evidence. A person approves it, and one executor writes it.</p>
       <div class="cta">
         <a class="btn primary" href="demo/index.html">Open the review demo</a>
+        <a class="btn" href="#matching">Try the matcher</a>
         <a class="btn" href="https://github.com/kadomius-AI/bellhaven-sync">Read the source</a>
       </div>
       <ul class="stats" aria-label="Key numbers">
-        <li><b>335</b><span>tests, incl. offline end-to-end</span></li>
-        <li><b>7</b><span>proposal kinds</span></li>
-        <li><b>3</b><span>guards that abort a run</span></li>
-        <li><b>1</b><span>path that writes to the CRM</span></li>
+        <li><b data-count="335">335</b><span>tests, incl. offline end-to-end</span></li>
+        <li><b data-count="7">7</b><span>proposal kinds</span></li>
+        <li><b data-count="3">3</b><span>guards that abort a run</span></li>
+        <li><b data-count="1">1</b><span>path that writes to the CRM</span></li>
       </ul>
     </div>
 
-    <figure class="recon" aria-label="Worked example: one website location matched to one CRM account" style="margin:0">
+    <figure class="recon" aria-label="Worked example: one website location matched to one CRM account">
       <div class="row">
         <div class="rec site">
-          <h4><span>Website</span><span>bellhaven-of-granville</span></h4>
+          <h2><span>Website</span><span>bellhaven-of-granville</span></h2>
           <dl><dt>name</dt><dd>Bellhaven of Granville</dd>
           <dt>street</dt><dd><mark>1500</mark> Newark Granville Rd</dd>
           <dt>city</dt><dd>Granville, OH</dd><dt>zip</dt><dd>43023</dd></dl>
         </div>
         <div class="rec crm">
-          <h4><span>CRM</span><span>ACC-2011</span></h4>
+          <h2><span>CRM</span><span>ACC-2011</span></h2>
           <dl><dt>name</dt><dd>Bellhaven of Granville</dd>
           <dt>street</dt><dd><mark>1450</mark> Newark Granville Rd</dd>
           <dt>city</dt><dd>Granville, OH</dd><dt>zip</dt><dd>43023</dd></dl>
@@ -248,19 +67,19 @@ footer nav{display:flex;gap:20px;font-weight:600}
       </div>
       <div class="meter" role="img" aria-label="Score 0.80, match threshold 0.72"><i></i><span class="t" style="left:72%" data-l="0.72"></span></div>
       <div class="verdict">
-        <div><b>0.80</b> <span style="color:var(--mut);font-size:.9rem">same name, city and ZIP; street renumbered</span></div>
+        <div><b>0.80</b> <span class="muted" style="font-size:.9rem">same name, city and ZIP; street renumbered</span></div>
         <span class="stamp">field_fix: street</span>
       </div>
     </figure>
   </div>
 
-  <div class="honest" role="note">
+<div class="honest" role="note">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 5v5M9 12.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <p style="margin:0">The demo and every example on this page come from the <b>bundled practice dataset</b> (a fake site and CRM in <code>devserver/</code>). They are not results from the live CRM.</p>
   </div>
 </div>
 
-<section id="problem" class="wrap">
+<section id="problem" class="wrap rv">
   <div class="prose">
     <h2>The CRM drifted from the site</h2>
     <p>Bellhaven's public locations site is the source of truth. The CRM has drifted from it: communities were renamed and moved, some have duplicates or the wrong parent, some have closed, and there is a decoy parent account. Fixing this by hand is slow. Fixing it silently is risky, because billing depends on some of these accounts.</p>
@@ -269,82 +88,123 @@ footer nav{display:flex;gap:20px;font-weight:600}
 
 <section id="pipeline" class="wrap">
   <h2>Read-only until a person says yes</h2>
-  <p class="prose">The pipeline scrapes the site, snapshots the CRM, and stores <b>proposals</b> with evidence in SQLite. Only approved proposals reach the executor, the single component allowed to write.</p>
-  <div class="pipe">
-    <svg viewBox="0 0 980 300" role="img" aria-labelledby="pipeT">
-      <title id="pipeT">Scraper and CRM client feed the daily pipeline, which runs guards and the matcher and stores proposals in SQLite. The review app reads them; approved items go to the executor, which writes to the CRM and logs results back.</title>
-      <rect class="zone" x="8" y="8" width="560" height="284" rx="14"/>
-      <text class="z" x="24" y="32">daily, read-only</text>
-      <rect class="zone" x="590" y="8" width="382" height="284" rx="14"/>
-      <text class="z" x="606" y="32">human-gated</text>
-
-      <path class="e" d="M168 92 C200 92 200 150 230 150"/>
-      <path class="e" d="M168 222 C200 222 200 162 230 162"/>
-      <path class="e" d="M380 156 L420 156"/>
-      <path class="e" d="M500 186 L500 222 L610 222"/>
-      <path class="e" d="M690 196 L690 156"/>
-      <path class="e w" d="M770 116 L800 116"/>
-      <path class="e w" d="M880 140 L880 196"/>
-      <path class="e" d="M840 236 C790 270 640 270 560 250"/>
-
-      <g class="n"><rect x="28" y="62" width="140" height="60" rx="10"/><text x="44" y="88">scraper</text><text class="s" x="44" y="106">public site, 3 pages</text></g>
-      <g class="n"><rect x="28" y="192" width="140" height="60" rx="10"/><text x="44" y="218">crm_client</text><text class="s" x="44" y="236">GET /accounts</text></g>
-      <g class="n key"><rect x="230" y="124" width="150" height="64" rx="10"/><text x="246" y="150">pipeline</text><text class="s" x="246" y="170">guards abort here</text></g>
-      <g class="n key"><rect x="420" y="124" width="140" height="62" rx="10"/><text x="436" y="150">matcher</text><text class="s" x="436" y="170">score, assign 1:1</text></g>
-      <g class="n"><rect x="430" y="222" width="130" height="50" rx="25"/><text x="448" y="252">state.db</text></g>
-      <g class="n"><rect x="610" y="196" width="160" height="56" rx="10"/><text x="626" y="220">proposals</text><text class="s" x="626" y="238">kind, payload, evidence</text></g>
-      <g class="n gate"><rect x="610" y="86" width="160" height="70" rx="10"/><text x="626" y="112">review app</text><text class="s" x="626" y="130">approve, or reject</text><text class="s" x="626" y="145">with a reason</text></g>
-      <g class="n key"><rect x="800" y="86" width="156" height="54" rx="10"/><text x="816" y="110">executor</text><text class="s" x="816" y="127">re-checks CHOW live</text></g>
-      <g class="n"><rect x="820" y="196" width="136" height="56" rx="10"/><text x="836" y="220">CRM</text><text class="s" x="836" y="238">create / update only</text></g>
-    </svg>
-  </div>
-  <div class="legend">
-    <p><b>Nothing is deleted.</b> Every write is a create or an update, so duplicates and closures stay reversible.</p>
-    <p><b>Results come back.</b> The executor logs each step, including created ids, to the same store as the proposal.</p>
-    <p><b>Same store, same answers.</b> Pipeline and review app share one <code>state.db</code>, which is what makes re-runs idempotent.</p>
+  <p class="prose">Seven steps, one daily run. Scroll through them. Everything above the review step only reads; only the executor writes, and only what a person approved.</p>
+  <div class="story">
+    <ol class="rail" aria-hidden="true">
+      <li class="st-site">Scrape</li><li class="st-crm">Snapshot</li><li class="st-ink">Match</li><li class="st-ink">Propose</li><li class="st-hold">Human review</li><li class="st-ok">Apply</li><li class="st-ok">Re-run</li>
+    </ol>
+    <ol class="stages">
+      <li class="stage st-site"><div><span class="n">1 · scraper</span><h3>Read the public site</h3><p>Fetch every location page and pull name, street, city, ZIP, phone and care types. If fewer than 10 locations come back, or under half of the last good run, the run stops here and nothing is stored.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r s">GET /locations</div><div class="r s">bellhaven-of-granville</div><div class="r s">bellhaven-shores-of-erie</div><div class="r s">amberly-manor …</div></div></li>
+      <li class="stage st-crm"><div><span class="n">2 · crm_client</span><h3>Snapshot the CRM</h3><p>Page through <code>GET /accounts</code> and keep a read-only copy. Accounts already retired by an earlier CHOW are set aside; the Bellhaven parent is found, and a run with no parent stops.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r c">ACC-1000 Bellhaven Senior Living</div><div class="r c">ACC-2011 Bellhaven of Granville</div><div class="r c">ACC-2020 Amberly Manor</div><div class="r a">ACC-1001 decoy parent?</div></div></li>
+      <li class="stage st-ink"><div><span class="n">3 · matcher</span><h3>Score every pair</h3><p>Each site location is scored against each account from 0 to 1, then paired one-to-one, best first. You can try the scoring yourself below.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r s">Granville (site)</div><div class="r">⇅ score 0.80 ≥ 0.72</div><div class="r c">ACC-2011 (CRM)</div></div></li>
+      <li class="stage st-ink"><div><span class="n">4 · proposals</span><h3>Write down what should change</h3><p>Each difference becomes a proposal: a kind, the exact create or update actions, and the evidence behind it. They are saved to <code>state.db</code>, not sent to the CRM.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r s">field_fix ACC-2011 street</div><div class="r c">reparent ACC-2020 (CHOW)</div><div class="r g">new_account Westerville</div><div class="r a">stale ACC-2040</div></div></li>
+      <li class="stage st-hold"><div><span class="n">5 · review app</span><h3>A person decides</h3><p>The reviewer sees website and CRM side by side, the differing fields, and the score. They approve, or reject with a reason. Nothing moves without that click.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r a">pending: field_fix ACC-2011</div><div class="r g">✓ approve</div><div class="r">✗ reject, with reason</div></div></li>
+      <li class="stage st-ok"><div><span class="n">6 · executor</span><h3>Apply exactly what was approved</h3><p>The one component that writes. It re-reads each account first and refuses if the CRM changed since the proposal, or if a re-parent would now break the CHOW rule. Every step is logged.</p></div>
+        <div class="mini" aria-hidden="true"><div class="r">re-read ACC-2011: unchanged</div><div class="r g">PATCH street → 1500 …</div><div class="r g">logged: applied</div></div></li>
+      <li class="stage st-ok"><div><span class="n">7 · next run</span><h3>Run it again: nothing new</h3><p>Proposal ids are stable, and decided items are never proposed again. After applying everything, the next run finds nothing to do.</p></div>
+        <div class="mini" aria-hidden="true"><div class="big">new: 0</div></div></li>
+    </ol>
   </div>
 </section>
 
 <section id="matching" class="wrap">
   <h2>How matching works</h2>
-  <p class="prose">The Granville example from the top of the page, step by step. These are the matcher's real numbers for those two seed records.</p>
-  <ol class="steps">
-    <li><span class="k">1</span><h3>Normalize</h3>
-      <p>Case, punctuation and street suffixes made consistent; suites dropped. ZIP to 5 digits, phone to 10. Brand words removed from names, so a rebrand does not break a match.</p></li>
-    <li><span class="k">2</span><h3>Signals</h3>
-      <p>Street text is 96% similar, but the numbers differ (1500 vs 1450), so the address signal is halved to 0.48.</p>
-      <p>Name 1.00. ZIP equal. No phone or URL on the CRM record.</p></li>
-    <li><span class="k">3</span><h3>Score</h3>
-      <table aria-label="Weighted score">
-        <tr><td>address 0.45 × 0.48</td><td class="n">0.216</td></tr>
-        <tr><td>name 0.25 × 1.00</td><td class="n">0.250</td></tr>
-        <tr><td>zip 0.20 × 1</td><td class="n">0.200</td></tr>
-        <tr><td>phone, url 0.05 each</td><td class="n">0</td></tr>
-        <tr><th>weighted sum</th><th class="n">0.666</th></tr>
-        <tr><th>floor: same name, city, zip</th><th class="n">0.800</th></tr>
-      </table></li>
-    <li><span class="k">4</span><h3>Decide</h3>
-      <p>0.80 clears the 0.72 match line, so ACC-2011 is kept and a <code>field_fix</code> updates its street. Without the floor this would have been a duplicate <code>new_account</code>.</p></li>
-  </ol>
-  <div class="rules">
-    <p><b>Thresholds.</b> 0.72 and up is a match. 0.50 to 0.72 is ambiguous: the location gets a <code>new_account</code> and the candidate a <code>needs_review</code>, and the reviewer picks.</p>
-    <p><b>One-to-one.</b> All pairs are ranked and assigned greedily, best first. An account cannot match two locations; a strong leftover joins a duplicate group.</p>
-    <p><b>Campus guard.</b> Same address but a clearly different facility name is capped at 0.65, so two buildings on one campus go to a person instead of merging.</p>
-    <p><b>Parent.</b> The top-level Bellhaven account with the most children. Any other candidate is a decoy and gets a <code>parent_conflict</code>. No parent found: the run stops.</p>
+  <p class="prose">Pick a pair from the practice data, or edit any field. Names and addresses are normalized (case, punctuation, <i>Road</i> → <i>rd</i>, suites dropped, brand words removed from names), then five signals are weighted and checked against two lines: <b>0.72</b> is a match, <b>0.50–0.72</b> goes to a person.</p>
+
+  <div class="lab" id="lab">
+    <div class="presets" role="group" aria-label="Example pairs">
+      <button type="button" data-p="exact" aria-pressed="false">Exact, messy formatting</button>
+      <button type="button" data-p="rebrand" aria-pressed="false">Rebrand</button>
+      <button type="button" data-p="granville" aria-pressed="true">Street renumbered</button>
+      <button type="button" data-p="campus" aria-pressed="false">Two facilities, one campus (made-up example)</button>
+      <button type="button" data-p="weak" aria-pressed="false">Weak candidate</button>
+    </div>
+    <form class="pair" id="pairForm" onsubmit="return false">
+      <fieldset class="site"><legend>Website location</legend>
+        <label>name<input name="l_name" value="Bellhaven of Granville"></label>
+        <label>street<input name="l_address" value="1500 Newark Granville Rd"></label>
+        <label>city<input name="l_city" value="Granville"></label>
+        <label>zip<input name="l_zip" value="43023"></label>
+        <label>phone<input name="l_phone" value="(740) 587-2200"></label>
+        <label>url<input name="l_url" value=""></label>
+      </fieldset>
+      <fieldset class="crm"><legend>CRM account</legend>
+        <label>name<input name="a_name" value="Bellhaven of Granville"></label>
+        <label>street<input name="a_address" value="1450 Newark Granville Rd"></label>
+        <label>city<input name="a_city" value="Granville"></label>
+        <label>zip<input name="a_zip" value="43023"></label>
+        <label>phone<input name="a_phone" value=""></label>
+        <label>url<input name="a_url" value=""></label>
+      </fieldset>
+    </form>
+    <div class="out" aria-live="polite">
+      <div>
+        <div class="sig" id="sig">
+          <span class="hd">signal</span><span class="hd">raw value</span><span class="hd num">weight</span><span class="hd num">points</span>
+          <span>address</span><span class="bar2"><i style="width:48%"></i></span><span class="num w">0.45</span><span class="num">0.216</span>
+          <span>zip</span><span class="bar2"><i style="width:100%"></i></span><span class="num w">0.20</span><span class="num">0.200</span>
+          <span>name</span><span class="bar2"><i style="width:100%"></i></span><span class="num w">0.25</span><span class="num">0.250</span>
+          <span>phone</span><span class="bar2"><i style="width:0"></i></span><span class="num w">0.05</span><span class="num">0</span>
+          <span>website</span><span class="bar2"><i style="width:0"></i></span><span class="num w">0.05</span><span class="num">0</span>
+          <span class="sum">weighted</span><span class="sum"></span><span class="sum"></span><span class="num sum">0.666</span>
+        </div>
+        <p class="rule fl" id="rule">Floor: same name, city and ZIP, only the street number changed → 0.80</p>
+        <p class="fine" id="notes">Street numbers differ (1500 vs 1450), so the address signal is halved.</p>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 320 190" role="img" aria-labelledby="gT"><title id="gT">Score gauge with review band from 0.50 and match line at 0.72</title>
+          <path d="M30 160 A130 130 0 0 1 290 160" fill="none" stroke="var(--code)" stroke-width="22"/>
+          <path id="bandR" fill="none" stroke="var(--hold)" stroke-width="22" opacity=".55"/>
+          <path id="bandM" fill="none" stroke="var(--ok)" stroke-width="22" opacity=".7"/>
+          <g class="needle" id="needle" style="transform:rotate(144deg)"><line x1="160" y1="160" x2="48" y2="160" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="160" r="9" fill="var(--ink)"/></g>
+          <text x="22" y="182">0</text><text x="290" y="182">1</text><text id="t50" text-anchor="middle">0.50</text><text id="t72" text-anchor="middle">0.72</text>
+        </svg>
+        <div class="val" id="gval">0.80</div>
+        <div class="kindout" id="kout"><span class="tag ok">match</span><span class="tag site">field_fix: street</span></div>
+        <p id="kexp">Above 0.72: ACC-2011 is kept and its street is updated.</p>
+      </div>
+    </div>
+    <p class="fine">A simplified JavaScript port of <code>score_pair</code> in <code>matcher.py</code>: same normalization, weights, floors and campus cap. It scores one pair; the real matcher also assigns pairs one-to-one, checks the parent and care types, and groups duplicates. The five presets give the same numbers as the Python code; the campus pair is a made-up example, since the practice data has none.</p>
   </div>
 </section>
 
 <section id="kinds" class="wrap">
   <h2>Seven kinds of proposal</h2>
-  <p class="prose">Each proposal says what will change, field by field, and why. The reviewer sees the before and after.</p>
+  <p class="prose">Each proposal says what will change, field by field, and why. Open a card to see an example from the practice data and the exact actions the executor would send.</p>
   <div class="kinds">
-    <article class="kind fix"><h3>field_fix</h3><p>Update name, street, city, state or ZIP, and add a note.</p><p class="why">Matched, but the CRM data is outdated.</p></article>
-    <article class="kind rep"><h3>reparent</h3><p>Set <code>parent_id</code> to Bellhaven, or run the CHOW branch below.</p><p class="why">Matched under the wrong parent.</p></article>
-    <article class="kind dup"><h3>duplicate</h3><p>Losers get <code>duplicate_of_account</code> and <code>Inactive</code>.</p><p class="why">Survivor chosen by revenue, then active status, then parent. Nothing deleted.</p></article>
-    <article class="kind hum"><h3>stale</h3><p><code>Needs Review</code> if any revenue or AR, otherwise <code>Inactive</code>.</p><p class="why">A scrape glitch must never silently close a paying customer.</p></article>
-    <article class="kind new"><h3>new_account</h3><p>Create under the Bellhaven parent.</p><p class="why">On the site, not in the CRM.</p></article>
-    <article class="kind hum"><h3>needs_review</h3><p>Flag a weak candidate with a note.</p><p class="why">Score between 0.50 and 0.72: a person decides.</p></article>
-    <article class="kind hum"><h3>parent_conflict</h3><p>Flag the decoy parent <code>Needs Review</code>.</p><p class="why">More than one Bellhaven parent candidate.</p></article>
+    <details class="kind fix rv"><summary><h3>field_fix</h3><p>Update name, street, city, state or ZIP, and add a note.</p><p class="why">Matched, but the CRM data is outdated.</p></summary>
+      <div class="body"><p class="eg">Granville: the site says 1500, the CRM says 1450.</p><pre class="act">update ACC-2011
+  street: "1500 Newark Granville Rd"
+  note:   "Updated to match website: …"</pre></div></details>
+    <details class="kind rep rv"><summary><h3>reparent</h3><p>Set <code>parent_id</code> to Bellhaven, or run the CHOW branch.</p><p class="why">Matched under the wrong parent.</p></summary>
+      <div class="body"><p class="eg">Bellhaven of Mentor sits under Sunrise Care Group, with no revenue.</p><pre class="act">update ACC-2022
+  parent_id: "ACC-1000"
+  note: "Reparented from ACC-1003 …"</pre></div></details>
+    <details class="kind dup rv"><summary><h3>duplicate</h3><p>Losers get <code>duplicate_of_account</code> and <code>Inactive</code>.</p><p class="why">Survivor chosen by revenue, then active status, then parent. Nothing deleted.</p></summary>
+      <div class="body"><p class="eg">Dublin has two accounts; ACC-2030 has the revenue, so it stays.</p><pre class="act">update ACC-2031
+  duplicate_of_account: "ACC-2030"
+  status: "Inactive"</pre></div></details>
+    <details class="kind hum rv"><summary><h3>stale</h3><p><code>Needs Review</code> if any revenue or AR, otherwise <code>Inactive</code>.</p><p class="why">A scrape glitch must never silently close a paying customer.</p></summary>
+      <div class="body"><p class="eg">Ashland (has AR) is flagged; Lima (no money) is closed.</p><pre class="act">update ACC-2040  status: "Needs Review"
+update ACC-2041  status: "Inactive"</pre></div></details>
+    <details class="kind new rv"><summary><h3>new_account</h3><p>Create under the Bellhaven parent.</p><p class="why">On the site, not in the CRM.</p></summary>
+      <div class="body"><p class="eg">Westerville has no account at all.</p><pre class="act">create
+  name: "Bellhaven of Westerville"
+  street: "1060 Eastwind Dr"
+  parent_id: "ACC-1000"
+  status: "Active"</pre></div></details>
+    <details class="kind hum rv"><summary><h3>needs_review</h3><p>Flag a weak candidate with a note.</p><p class="why">Score between 0.50 and 0.72: a person decides.</p></summary>
+      <div class="body"><p class="eg">Zanesville Care Center scores 0.59 against Bellhaven of Zanesville, so a new account is proposed and the candidate is flagged.</p><pre class="act">update ACC-2050
+  status: "Needs Review"
+  note: "possible match … verify"</pre></div></details>
+    <details class="kind hum rv"><summary><h3>parent_conflict</h3><p>Flag the decoy parent <code>Needs Review</code>.</p><p class="why">More than one Bellhaven parent candidate.</p></summary>
+      <div class="body"><p class="eg">"Bellhaven Senior Living Holdings LLC" has no children; ACC-1000 is the real parent.</p><pre class="act">update ACC-1001
+  status: "Needs Review"</pre></div></details>
   </div>
 </section>
 
@@ -352,35 +212,58 @@ footer nav{display:flex;gap:20px;font-weight:600}
   <div class="chow">
     <div class="prose">
       <h2>Change of ownership, by the SOP</h2>
-      <p>If an account under the wrong parent has revenue history <i>and</i> outstanding AR, billing needs it kept as it is. So it is not re-parented: a new account is created under Bellhaven, and the old one gets only <code>chow_current_account</code> pointing at it. Otherwise it is re-parented directly.</p>
-      <p>The review app shows revenue, AR, both parents and which branch applies, and warns if the proposed actions don't match. At apply time the executor reads the live account again and refuses a re-parent if both values are now positive.</p>
-      <p>In the practice data, Amberly Manor (ACC-2020) took the CHOW branch and Bellhaven of Mentor (ACC-2022) was re-parented.</p>
+      <p>If an account under the wrong parent has revenue history <i>and</i> outstanding AR, billing needs it kept as it is. So it is not re-parented: a new account is created under Bellhaven, and the old one gets only <code>chow_current_account</code> pointing at it. Otherwise it is re-parented in place.</p>
+      <div class="ctl" id="chowCtl">
+        <label for="revN">Lifetime revenue ($)</label>
+        <div class="in"><input type="range" id="revR" min="0" max="1000000" step="1000" value="880000" aria-label="Lifetime revenue slider"><input type="number" id="revN" min="0" step="any" value="880000"></div>
+        <label for="arN">Outstanding AR ($)</label>
+        <div class="in"><input type="range" id="arR" min="0" max="20000" step="50" value="14250" aria-label="Outstanding AR slider"><input type="number" id="arN" min="0" step="any" value="14250.50"></div>
+        <div class="quick">
+          <button type="button" class="btn sm" data-rev="880000" data-ar="14250.50">Amberly Manor</button>
+          <button type="button" class="btn sm" data-rev="300000" data-ar="0">Chesterton</button>
+          <button type="button" class="btn sm" data-rev="0" data-ar="500">Mentor</button>
+        </div>
+      </div>
+      <div class="actions" aria-live="polite">
+        <p class="fine" style="margin:0 0 4px">Actions for Amberly Manor (ACC-2020, wrong parent) at these values:</p>
+        <h3 id="chowVerdict">CHOW: create new, keep old</h3>
+        <pre class="act" id="chowAct">create  ref new1
+  name: "Amberly Manor"
+  parent_id: "ACC-1000"
+  status: "Active"
+update ACC-2020
+  chow_current_account: "$ref:new1"   (nothing else)</pre>
+      </div>
     </div>
-    <div class="flow">
+    <div class="flow yes" id="flow">
       <svg viewBox="0 0 520 470" role="img" aria-labelledby="chowT">
-        <title id="chowT">CHOW decision: matched account under the wrong parent. If lifetime revenue is above zero and outstanding AR is above zero, keep the old account, create a new one under Bellhaven and set chow_current_account. Otherwise re-parent directly. Both branches are re-checked against live CRM data at apply time.</title>
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="fill:var(--mut);stroke:none"/></marker></defs>
+        <title id="chowT">CHOW decision: matched account under the wrong parent. If lifetime revenue is above zero and outstanding AR is above zero, keep the old account, create a new one under Bellhaven and set chow_current_account. Otherwise re-parent in place. Both branches are re-checked against live CRM data at apply time.</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mut);stroke:none"/></marker></defs>
         <rect class="box" x="130" y="10" width="260" height="56" rx="10"/>
         <text class="h" x="260" y="34" text-anchor="middle">Matched account</text>
         <text class="m" x="260" y="53" text-anchor="middle">parent is not Bellhaven</text>
         <path d="M260 66 L260 96" marker-end="url(#ar)"/>
         <polygon class="dia" points="260,98 400,168 260,238 120,168"/>
-        <text class="c" x="260" y="162" text-anchor="middle">revenue &gt; 0</text>
-        <text class="c" x="260" y="182" text-anchor="middle">and AR &gt; 0 ?</text>
-        <path d="M120 168 L66 168 L66 270" marker-end="url(#ar)"/><text class="lbl" x="78" y="160">yes</text>
-        <path d="M400 168 L454 168 L454 270" marker-end="url(#ar)"/><text class="lbl" x="416" y="160">no</text>
+        <text class="c" x="260" y="156" text-anchor="middle" id="fRev">revenue $880,000 &gt; 0</text>
+        <text class="c" x="260" y="176" text-anchor="middle" id="fAr">and AR $14,250.50 &gt; 0 ?</text>
+        <text class="c" x="260" y="198" text-anchor="middle" id="fAns" style="font-weight:700">yes</text>
+        <g class="br y"><path d="M120 168 L66 168 L66 270" marker-end="url(#ar)"/><text class="lbl" x="78" y="160">yes</text>
         <rect class="yes" x="6" y="272" width="236" height="118" rx="10"/>
         <text class="h" x="22" y="298">Keep old, create new</text>
         <text class="m" x="22" y="322">new account under Bellhaven</text>
         <text class="m" x="22" y="342">old account: only</text>
         <text class="c" x="22" y="362">chow_current_account</text>
-        <text class="m" x="22" y="380">parent left as is</text>
+        <text class="m" x="22" y="380">parent left as is</text></g>
+        <g class="br n"><path d="M400 168 L454 168 L454 270" marker-end="url(#ar)"/><text class="lbl" x="416" y="160">no</text>
         <rect class="no" x="278" y="272" width="236" height="118" rx="10"/>
-        <text class="h" x="294" y="298">Re-parent directly</text>
+        <text class="h" x="294" y="298">Re-parent in place</text>
         <text class="m" x="294" y="322">set parent_id to Bellhaven</text>
-        <text class="m" x="294" y="342">add a note</text>
-        <path d="M124 390 L124 420 L238 420" />
-        <path d="M396 390 L396 420 L282 420" />
+        <text class="m" x="294" y="342">plus any field fixes</text>
+        <text class="m" x="294" y="362">and a note</text></g>
+        <path class="trace y" d="M120 168 L66 168 L66 270"/>
+        <path class="trace n" d="M400 168 L454 168 L454 270"/>
+        <path d="M124 390 L124 420 L238 420"/>
+        <path d="M396 390 L396 420 L282 420"/>
         <rect class="live" x="110" y="410" width="300" height="50" rx="10"/>
         <text class="h" x="260" y="432" text-anchor="middle">Executor re-reads live account</text>
         <text class="m" x="260" y="450" text-anchor="middle">refuses a re-parent that now hits the guard</text>
@@ -392,11 +275,28 @@ footer nav{display:flex;gap:20px;font-weight:600}
 <section id="safety" class="wrap">
   <h2>Safety and idempotency</h2>
   <p class="prose">Running it twice should be boring. Running it on a bad scrape should do nothing at all.</p>
+  <div class="idem" id="idem">
+    <div class="ctrls"><button type="button" class="btn primary sm" id="idemPlay">Play run 1 → approve → run 2</button><span class="muted" style="font-size:.9rem">Four proposals from the practice data, shown as an example.</span></div>
+    <div class="lanes">
+      <div class="lane" data-l="0"><h3>Run 1 <small>proposes</small></h3><ul>
+        <li class="pend"><span>field_fix ACC-2011</span><span class="s">pending</span></li>
+        <li class="pend"><span>reparent ACC-2020</span><span class="s">pending</span></li>
+        <li class="pend"><span>new_account Westerville</span><span class="s">pending</span></li>
+        <li class="pend"><span>stale ACC-2041</span><span class="s">pending</span></li></ul></div>
+      <div class="lane" data-l="1"><h3>Approve &amp; apply <small>executor</small></h3><ul>
+        <li class="appl"><span>field_fix ACC-2011</span><span class="s">applied</span></li>
+        <li class="appl"><span>reparent ACC-2020</span><span class="s">applied</span></li>
+        <li class="appl"><span>new_account Westerville</span><span class="s">applied</span></li>
+        <li class="appl"><span>stale ACC-2041</span><span class="s">applied</span></li></ul></div>
+      <div class="lane" data-l="2"><h3>Run 2 <small>same site, updated CRM</small></h3>
+        <div class="zero">new: 0</div><p class="muted" style="font-size:.9rem;margin:.5em 0 0">The CRM now agrees with the site, and the decided ids are never proposed again.</p></div>
+    </div>
+  </div>
   <div class="guards">
-    <div><h3>Runs abort on bad input</h3><p>Fewer than 10 locations, under 50% of the last good run, or no Bellhaven parent: the run is logged as an error and nothing is stored or superseded.</p></div>
-    <div><h3>Stable proposal ids</h3><p>Ids hash kind, target and payload, without note text, so AR or score drift does not create new ones. Approved, applied and rejected items are never proposed again.</p></div>
-    <div><h3>It converges</h3><p>Pipeline, apply everything, run again: <code>new: 0</code>. Pending items the latest run no longer produces become <code>superseded</code>; <code>failed</code> ones can come back.</p></div>
-    <div><h3>One write, once</h3><p>Approval is CSRF-checked and atomically claims the proposal (pending to approved), so a double click cannot apply twice. Each step is logged, including created ids.</p></div>
+    <div class="rv"><h3>Runs abort on bad input</h3><p>Fewer than 10 locations, under 50% of the last good run, or no Bellhaven parent: the run is logged as an error and nothing is stored or superseded.</p></div>
+    <div class="rv"><h3>Stable proposal ids</h3><p>Ids hash kind, target and payload, without note text, so AR or score drift does not create new ones. Approved, applied and rejected items are never proposed again.</p></div>
+    <div class="rv"><h3>It converges</h3><p>Pipeline, apply everything, run again: <code>new: 0</code>. Pending items the latest run no longer produces become <code>superseded</code>; <code>failed</code> ones can come back.</p></div>
+    <div class="rv"><h3>One write, once</h3><p>Approval is CSRF-checked and atomically claims the proposal (pending to approved), so a double click cannot apply twice. Each step is logged, including created ids.</p></div>
   </div>
 </section>
 
@@ -425,7 +325,7 @@ footer nav{display:flex;gap:20px;font-weight:600}
 </section>
 </div>
 
-<section id="next" class="wrap">
+<section id="next" class="wrap rv">
   <h2>What's next</h2>
   <ul class="next">
     <li><b>Resumable CHOW</b><span>The log already records each step of a partial failure.</span></li>

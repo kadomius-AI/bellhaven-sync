@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a reviewer does in 60 seconds · Bellhaven Sync</title>
+<meta name="description" content="A step-by-step walkthrough of the Bellhaven Sync review app, using practice data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F9; --card:#FFFFFF; --ink:#14213A; --mut:#55627A; --line:#D5DCE6;
+  --site:#2F5BD3; --crm:#7A4FC9; --ok:#0E7A5F; --ok-bg:#DDF3EA; --hold:#A8570B; --hold-bg:#FBEBD5;
+  --code:#E7ECF3;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0F1828; --card:#162236; --ink:#E6ECF5; --mut:#9AA8BE; --line:#2A3A55;
+  --site:#7EA2FF; --crm:#B99BF2; --ok:#4FD1A5; --ok-bg:#12382F; --hold:#F2B15E; --hold-bg:#3A2A12; --code:#1F2D45;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--site)}
+:focus-visible{outline:3px solid var(--site);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:.95rem;flex-wrap:wrap}
+.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none}
+.bar nav{display:flex;gap:18px}
+.bar nav a{color:var(--mut);text-decoration:none;font-weight:500}.bar nav a:hover{color:var(--ink)}
+h1,h2{font-family:var(--display);letter-spacing:-.025em;line-height:1.05;margin:0}
+.intro{padding:28px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.intro h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;max-width:13em}
+.intro p{color:var(--mut);max-width:34em;margin:14px 0 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{font:600 .95rem var(--body);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.tour{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start;padding-bottom:56px}
+.steps{list-style:none;margin:0;padding:0;position:sticky;top:16px;counter-reset:s}
+.step{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:500;position:relative}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .85rem var(--display);border:1.5px solid var(--line);background:var(--card)}
+.step:hover{color:var(--ink)}
+.step[aria-current=step]{color:var(--ink);background:var(--card);box-shadow:0 1px 0 var(--line)}
+.step[aria-current=step] .n{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.step.done .n{border-color:var(--ok);color:var(--ok)}
+.step:focus-visible{outline:3px solid var(--site)}
+.progress{height:3px;background:var(--line);border-radius:3px;margin:14px 10px 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s ease}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.frame{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(20,33,58,.45)}
+.shot{position:relative;aspect-ratio:1280/800}
+.shot img{display:block;width:100%;height:100%}
+.hl{position:absolute;border:3px solid var(--c);border-radius:10px;box-shadow:0 0 0 9999px rgba(20,33,58,0);animation:hl .6s var(--d) both cubic-bezier(.2,.8,.2,1)}
+.hl span{position:absolute;left:-3px;top:-3px;transform:translateY(-100%);background:var(--c);color:#fff;font:600 .78rem/1.2 var(--body);padding:5px 9px;border-radius:7px 7px 7px 0;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+.hl.below span{top:auto;bottom:-3px;transform:translateY(100%);border-radius:0 7px 7px 7px}
+.site{--c:var(--site)}.crm{--c:var(--crm)}.ok{--c:var(--ok)}.hold{--c:var(--hold)}
+@keyframes hl{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.panel.enter .frame{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:start}
+.cap .count{grid-column:1/-1;margin:0;font:500 .85rem var(--mono);color:var(--mut)}
+.cap h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
+.cap p{margin:0;max-width:38em}
+.legend{grid-column:1/-1;list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem;color:var(--mut)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend li::before{content:"";width:14px;height:14px;border:3px solid var(--c);border-radius:4px}
+.term{background:#0E1626;color:#D6DEEA;min-height:340px;display:flex;flex-direction:column}
+.tbar{display:flex;gap:7px;align-items:center;padding:12px 16px;background:#18233A;font:500 .8rem var(--mono);color:#8C9AB3}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#33415C}.tbar span{margin-left:10px}
+.term pre{margin:0;padding:28px 30px;font:400 clamp(.72rem,1.5vw,1.05rem)/1.9 var(--mono);white-space:pre-wrap;overflow:auto}
+.term pre span{display:block;opacity:0;animation:fade .3s both}
+.term pre span:nth-child(1){animation-delay:.1s}.term pre span:nth-child(2){animation-delay:.6s}.term pre span:nth-child(3){animation-delay:1s}.term pre span:nth-child(4){animation-delay:1.4s}.term pre span:nth-child(5){animation-delay:1.8s}
+.term .cmd{color:#7EA2FF}
+.term mark{background:#4FD1A5;color:#0E1626;padding:2px 6px;border-radius:5px;font-weight:500}
+.term b{color:#4FD1A5;font-weight:500}
+.kbd{font-size:.88rem;color:var(--mut);margin:14px 0 0}
+kbd{font:500 .8rem var(--mono);background:var(--code);border-radius:4px;padding:1px 6px}
+.end{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.92rem}
+@media (max-width:900px){
+  .tour{grid-template-columns:1fr;gap:16px}
+  .steps{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .steps li{flex:none}
+  .step .t{display:none}.step{padding:4px}
+  .step[aria-current=step] .t{display:inline}
+  .progress{display:none}
+  .cap{grid-template-columns:1fr}
+  .hl span{font-size:.66rem;padding:3px 6px}
+  .intro{padding-top:8px}
+}
+@media (max-width:560px){.hl span{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .term pre span{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="../index.html">Bellhaven Sync</a>
+  <nav aria-label="Site"><a href="../index.html">Project page</a><a href="../demo/">Try the read-only demo</a></nav>
+</header>
+<div class="intro">
+  <div>
+    <h1>What a reviewer does in 60 seconds</h1>
+    <p>The sync never writes to the CRM on its own. A person reads each proposed change and approves it. These are real screenshots of the review app, running on fake practice data.</p>
+    <p class="kbd">Use <kbd>←</kbd> <kbd>→</kbd> to move between steps, <kbd>space</kbd> to play or pause.</p>
+  </div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Previous step">Back</button>
+    <button class="btn solid" id="next" type="button">Next step</button>
+    <button class="btn" id="play" type="button" aria-pressed="false">Auto-play</button>
+  </div>
+</div>
+<main class="tour">
+  <nav aria-label="Walkthrough steps"><ol class="steps">{{ITEMS}}</ol><div class="progress" aria-hidden="true"><i></i></div></nav>
+  <div id="stage" aria-live="polite">{{STAGES}}
+    <div class="end"><a class="btn solid" href="../demo/">Open the demo yourself</a><a class="btn" href="../index.html">Back to the project page</a></div>
+  </div>
+</main>
+</div>
+<footer><div class="wrap">Screenshots are generated from the practice dev server by <code>scripts/walkthrough/capture.py</code>. No real CRM data or credentials appear.</div></footer>
+<script>
+(function(){
+  var N={{N}}, i=0, timer=null;
+  var steps=[].slice.call(document.querySelectorAll('.step')), panels=[].slice.call(document.querySelectorAll('.panel'));
+  var prev=document.getElementById('prev'), next=document.getElementById('next'), play=document.getElementById('play');
+  var bar=document.querySelector('.progress i');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // flip a label below its box when the box hugs the top of the screenshot
+  document.querySelectorAll('.hl').forEach(function(h){ if(parseFloat(h.style.top)<9) h.classList.add('below'); });
+  function go(n, user){
+    n=Math.max(0,Math.min(N-1,n)); i=n;
+    panels.forEach(function(p,k){ p.hidden=k!==n; p.classList.remove('enter'); });
+    void panels[n].offsetWidth; panels[n].classList.add('enter');
+    steps.forEach(function(s,k){ if(k===n) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current'); s.classList.toggle('done',k<n); });
+    prev.disabled=n===0; next.disabled=n===N-1 && !timer;
+    next.textContent=n===N-1?'Done':'Next step';
+    bar.style.width=(100*n/(N-1))+'%';
+    if(user) stop();
+    if(history.replaceState) history.replaceState(null,'','#step-'+(n+1));
+    var cur=steps[n]; if(cur.scrollIntoView && window.innerWidth<900) cur.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} play.setAttribute('aria-pressed','false'); play.textContent='Auto-play'; next.disabled=i===N-1; }
+  function start(){ if(i===N-1) go(0); timer=setInterval(function(){ if(i>=N-1){stop();return;} go(i+1); }, 6000); play.setAttribute('aria-pressed','true'); play.textContent='Pause'; }
+  steps.forEach(function(s,k){ s.addEventListener('click',function(){ go(k,true); }); });
+  prev.addEventListener('click',function(){ go(i-1,true); });
+  next.addEventListener('click',function(){ go(i+1,true); });
+  play.addEventListener('click',function(){ timer?stop():start(); });
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var t=(e.target&&e.target.tagName)||'';
+    if(e.key==='ArrowRight'||e.key==='j'){ go(i+1,true); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='k'){ go(i-1,true); e.preventDefault(); }
+    else if(e.key===' ' && t!=='BUTTON' && t!=='A'){ timer?stop():start(); e.preventDefault(); }
+    else if(e.key==='Home'){ go(0,true); } else if(e.key==='End'){ go(N-1,true); }
+  });
+  var m=/#step-(\d+)/.exec(location.hash); go(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>

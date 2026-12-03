@@ -3,7 +3,7 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/check_site.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # static checks: links, assets, secrets, external hosts (no browser, under 1 s)
+      - run: python scripts/check_site.py site
+      - run: pip install "playwright==1.49.*" && python -m playwright install --with-deps chromium
+      # browser checks: overflow at 1366/390 px, reduced motion, JS errors, axe-core
+      # (axe-core 4.10.2 is downloaded from cdn.jsdelivr.net by check_site.py)
+      - run: python scripts/check_site.py site --browser --json site-qa.json
+        continue-on-error: true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: site-qa, path: site-qa.json, if-no-files-found: ignore }
+
   deploy:
+    needs: qa
     runs-on: ubuntu-latest
     environment:
       name: github-pages

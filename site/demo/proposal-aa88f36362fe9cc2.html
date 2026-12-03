@@ -1,10 +1,10 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=color-scheme content="light dark"><title>Bellhaven review (read-only demo)</title><style>
-:root{--bg:#f6f7fb;--surface:#fff;--surface-2:#f9fafc;--border:#e6e8ef;--border-strong:#d5d9e3;--text:#0f172a;--text-2:#475569;--text-3:#64748b;
+:root{--bg:#f6f7fb;--surface:#fff;--surface-2:#f9fafc;--border:#e6e8ef;--border-strong:#d5d9e3;--text:#0f172a;--text-2:#475569;--text-3:#5b6577;
 --accent:#4f46e5;--accent-2:#4338ca;--accent-soft:#eef2ff;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;--warn:#a16207;--warn-soft:#fef3c7;
 --radius:14px;--radius-sm:8px;--shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06);--shadow-lg:0 10px 30px rgba(15,23,42,.10);
 --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
---k-fix:#2563eb;--k-chow:#d97706;--k-dup:#7c3aed;--k-new:#059669;--k-stale:#64748b;--k-rev:#ea580c;--k-par:#dc2626;--k-ok:#16a34a;--k-unknown:#64748b}
+--k-fix:#1d4ed8;--k-chow:#92400e;--k-dup:#6d28d9;--k-new:#047857;--k-stale:#475569;--k-rev:#9a3412;--k-par:#b91c1c;--k-ok:#16a34a;--k-unknown:#475569}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#121829;--surface-2:#0f1424;--border:#232b42;--border-strong:#2f3852;--text:#e6e9f2;--text-2:#b4bccf;--text-3:#8b94a9;
 --accent:#818cf8;--accent-2:#a5b4fc;--accent-soft:#1e2346;--ok:#4ade80;--ok-soft:#10301f;--bad:#f87171;--bad-soft:#3a1517;--warn:#fbbf24;--warn-soft:#3a2a0b;
 --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-lg:0 10px 30px rgba(0,0,0,.4);
@@ -22,10 +22,10 @@ nav.links{display:flex;gap:4px}nav.links a{color:var(--text-2);font-weight:500;p
 .runstat{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);border:1px solid var(--border);border-radius:999px;padding:5px 12px;background:var(--surface)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none}.dot.ok{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}.dot.run{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
 main{padding:28px;max-width:1280px;margin:0 auto}
-h1,h2,h3{letter-spacing:-.015em;margin:0}h1{font-size:26px;font-weight:700}h2{font-size:22px;font-weight:700}h3{font-size:15px;font-weight:650}
+h1,h2,h2{letter-spacing:-.015em;margin:0}h1{font-size:26px;font-weight:700}h2{font-size:22px;font-weight:700}h2{font-size:15px;font-weight:650}
 .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}.sub{color:var(--text-3);margin:4px 0 0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
-.card>h3{margin-bottom:14px;display:flex;align-items:center;gap:8px}.card h3 .count{color:var(--text-3);font-weight:500}
+.card>h2{margin-bottom:14px;display:flex;align-items:center;gap:8px}.card h2 .count{color:var(--text-3);font-weight:500}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols>.card{margin-bottom:18px}
 .tbl-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:auto;background:var(--surface);box-shadow:var(--shadow)}
 table{border-collapse:separate;border-spacing:0;width:100%}
@@ -96,17 +96,46 @@ details summary{cursor:pointer;color:var(--text-3);font-size:12.5px;margin-top:6
 .demo-banner b{color:#fde68a}.demo-banner a{color:#93c5fd;text-decoration:none;font-weight:600}.demo-banner a:hover{text-decoration:underline}
 .demo-banner .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-right:8px;vertical-align:middle}
 .demo-tour{margin:16px 0;padding:14px 18px;border:1px solid #c7d2fe;background:linear-gradient(180deg,#eef2ff,#f8faff);border-radius:10px}
-.demo-tour h3{margin:0 0 8px;font-size:15px}.demo-tour ol{margin:0;padding-left:20px}.demo-tour li{margin:5px 0}
+.demo-tour h2{margin:0 0 8px;font-size:15px}.demo-tour ol{margin:0;padding-left:20px}.demo-tour li{margin:5px 0}
 .demo-tour .hint{color:#5b6475;font-size:13px;margin:8px 0 0}
 .demo-disabled{margin:16px 0;padding:14px 18px;border:2px dashed #d1d5db;border-radius:10px;background:#f9fafb;color:#4b5563}
-.demo-disabled h3{margin:0 0 6px;font-size:15px;color:#374151}.demo-disabled .btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.demo-disabled h2{margin:0 0 6px;font-size:15px;color:#374151}.demo-disabled .btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .demo-disabled .btn{display:inline-block;padding:7px 14px;border-radius:6px;border:1px solid #d1d5db;background:#e5e7eb;color:#9ca3af;
  font-weight:600;cursor:not-allowed;user-select:none}
 .demo-nolink{color:inherit}
+.tbl-wrap,.kv-wrap{overflow-x:auto;max-width:100%}
+.kv td.mono,.diff-tbl td{overflow-wrap:anywhere;word-break:break-word}
+@media not (prefers-color-scheme:dark){.badge.kind.k-new{color:color-mix(in srgb,var(--kc) 85%,#000)}}
+</style><style id=demo-explain-css>
+.demo-explain{margin:16px 0;border:1px solid #c7d2fe;border-radius:12px;background:#f8faff;color:#1f2937;
+ font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 4px 18px rgba(30,41,59,.08)}
+.demo-explain>details>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.demo-explain>details>summary::-webkit-details-marker{display:none}
+.demo-explain>details>summary::after{content:"\25BE";transition:transform .2s}.demo-explain>details:not([open])>summary::after{transform:rotate(-90deg)}
+.demo-explain .ex-body{padding:0 16px 14px}.demo-explain h3{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#4f46e5}
+.demo-explain p{margin:4px 0}.demo-explain ol,.demo-explain ul{margin:4px 0;padding-left:20px}.demo-explain li{margin:3px 0}
+.demo-explain .safe{border-left:3px solid #16a34a;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0}
+.demo-explain code{font-size:12px;background:#eef2ff;padding:1px 4px;border-radius:4px}
+@media (min-width:1180px){body.has-explain main{margin-right:372px!important}
+ .demo-explain{position:fixed;right:18px;top:110px;width:340px;max-height:calc(100vh - 128px);overflow:auto;margin:0;z-index:50}}
+@media (prefers-color-scheme:dark){.demo-explain{background:#111827;color:#e5e7eb;border-color:#374151}
+ .demo-explain .safe{background:#052e16}.demo-explain code{background:#1e1b4b}.demo-explain h3{color:#a5b4fc}}
+.demo-steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;font:14px system-ui,sans-serif}
+.demo-steps a,.demo-steps .off{padding:5px 12px;border:1px solid #c7d2fe;border-radius:999px;text-decoration:none;font-weight:600}
+.demo-steps .off{opacity:.4}.demo-steps .pos{font-weight:700}
+.demo-steps .track{flex:1;min-width:80px;max-width:220px;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.demo-steps .track span{display:block;height:100%;background:#6366f1;border-radius:3px}
+[data-tip]{position:relative;cursor:help}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:200;
+ width:max-content;max-width:280px;white-space:normal;padding:8px 10px;border-radius:8px;background:#111827;color:#f9fafb;
+ font:500 12.5px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.demo-in{animation:demoIn .45s ease-out both}
+@keyframes demoIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.demo-in{animation:none}.demo-explain summary::after{transition:none}}
 </style></head><body><div class=demo-banner role=note><span><span class=dot></span><b>Read-only demo</b> &middot; fake practice data &middot; approvals disabled</span><a href="../index.html">&larr; Back to the project page</a></div>
 <header class=top><div class=top-in><a class=brand href="index.html"><span class=logo aria-hidden=true>B</span>Bellhaven Sync</a>
 <nav class=links aria-label=Primary><a href="index.html">Queue</a><a href="history.html">Audit history</a></nav>
-<div class=runstat title="Last pipeline run"><span class="dot ok"></span>Last run <b class=mono>2026-12-03T19:26:24+00:00</b> &middot; ok</div>
+<div class=runstat title="Last pipeline run"><span class="dot ok"></span>Last run <b class=mono>2026-12-03T20:29:55+00:00</b> &middot; ok</div>
 </div></header><main>
 
 
@@ -117,7 +146,7 @@ details summary{cursor:pointer;color:var(--text-3);font-size:12.5px;margin-top:6
 <div class=nav><p><a href="index.html">&larr; Back to queue</a></p><p class=muted>
 <a href="proposal-0112bad043703f5c.html" id=prev>&larr; prev pending</a> <kbd>k</kbd>
  &nbsp; <kbd>j</kbd> <a href="proposal-b89e4a0bbde2bd58.html" id=next>next pending &rarr;</a></p></div>
-<div class=title-row><h1><span class=mono>#aa88f36362fe9cc2</span></h1><span class="badge kind k-stale" title="CRM account no longer on the website">Stale</span> <span class="badge st-pending">pending</span>
+<nav class=demo-steps aria-label="Proposal navigation"><a href="proposal-a0d0d2d2062f4804.html" rel=prev>&larr; Prev</a><span class=pos>Proposal 9 of 14</span><span class=track aria-hidden=true><span style="width:64%"></span></span><a href="proposal-b89e4a0bbde2bd58.html" rel=next>Next &rarr;</a></nav><aside class=demo-explain aria-label="Explain this proposal"><details open><summary>Explain this proposal</summary><div class=ex-body><h3>What was found</h3><p><code>ACC-2040</code> (Bellhaven of Ashland) is under the Bellhaven parent, but no website location matches it at 0.72 or higher.</p><h3>Why the matcher thinks so</h3><ol><li>under parent ACC-1000 = &#x27;Bellhaven Senior Living&#x27; but no website location scored &gt;= 0.72</li><li>has revenue/AR so flagged for review</li><li>parent left unchanged</li></ol><p class=muted>Confidence 0.70 (match at 0.72, review band 0.50-0.72).</p><h3>What will change in the CRM</h3><ul><li>Update <code>ACC-2040</code>: status (plus an explanatory note).</li></ul><p class=muted>Nothing has run yet: these steps wait for a reviewer's approval.</p><h3>Why it is safe</h3><div class=safe><ul><li>It has revenue $150,000.00 and AR $2,000.00; only accounts with no money attached are marked Inactive, otherwise they are just flagged.</li><li>The <b>parent is left untouched</b> and nothing is deleted, so a sale or rebrand can be handled later.</li></ul></div></div></details></aside><div class=title-row><h1><span class=mono>#aa88f36362fe9cc2</span></h1><span class="badge kind k-stale" title="CRM account no longer on the website">Stale</span> <span class="badge st-pending">pending</span>
 <span class=muted>confidence</span> <span class="meter mid" title="confidence 70%"><span class=bar role=meter aria-valuemin=0 aria-valuemax=100 aria-valuenow="70" aria-label=confidence><span class=fill style="width:70%"></span></span>70%</span></div>
 <p class=meta><span>Location <b>-</b></span><span>Account <b>ACC-2040</b></span>
 <span class=demo-nolink>Open in CRM browser &#8599;</span></p>
@@ -125,7 +154,7 @@ details summary{cursor:pointer;color:var(--text-3);font-size:12.5px;margin-top:6
 
 
 
-<div class=card><h3>What will change</h3>
+<div class=card><h2>What will change</h2>
 <div class=acct><b>Account ACC-2040 — Bellhaven of Ashland</b><span class=demo-nolink>open in CRM &#8599;</span></div>
 <div class=tbl-wrap style="box-shadow:none"><table class=diff-tbl><thead><tr><th>Field</th><th>Before (CRM now)</th><th>After</th></tr></thead><tbody>
 <tr class="diff"><td class=f>note</td><td><span class="old"></span></td><td><span class="new">Not listed on Bellhaven website during reconciliation; verify closure/sale. Parent left unchanged.</span></td></tr><tr class="diff"><td class=f>status</td><td><span class="old">Active</span></td><td><span class="new">Needs Review</span></td></tr></tbody></table></div>
@@ -134,24 +163,37 @@ details summary{cursor:pointer;color:var(--text-3);font-size:12.5px;margin-top:6
 
 
 
-<div class=cols><div class="card stack"><h3>Evidence and reasoning</h3>
+<div class=cols><div class="card stack"><h2>Evidence and reasoning</h2>
 <ul class=checks><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>under parent ACC-1000 = &#39;Bellhaven Senior Living&#39; but no website location scored &gt;= 0.72</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>has revenue/AR so flagged for review</span></li><li><span class=ci aria-hidden=true><svg width=12 height=12 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>parent left unchanged</span></li></ul>
 
-<h3 style="margin:14px 0 8px">Field diffs (website vs CRM)</h3><table class=diff-tbl><thead><tr><th>Field</th><th>Website</th><th>CRM</th></tr></thead><tbody>
-<tr><td colspan=3 class=muted>No diffs listed.</td></tr></tbody></table></div>
-<div class="card stack"><h3>Revenue / AR</h3><table class=kv><tr><td class=mono>crm.lifetime_revenue</td><td class=mono><b>$150,000.00</b></td></tr><tr><td class=mono>crm.outstanding_ar</td><td class=mono><b>$2,000.00</b></td></tr></table></div></div>
+<h2 style="margin:14px 0 8px">Field diffs (website vs CRM)</h2><div class=tbl-wrap><table class=diff-tbl><thead><tr><th>Field</th><th>Website</th><th>CRM</th></tr></thead><tbody>
+<tr><td colspan=3 class=muted>No diffs listed.</td></tr></tbody></table></div></div>
+<div class="card stack"><h2>Revenue / AR</h2><table class=kv><tr><td class=mono>crm.lifetime_revenue</td><td class=mono><b>$150,000.00</b></td></tr><tr><td class=mono>crm.outstanding_ar</td><td class=mono><b>$2,000.00</b></td></tr></table></div></div>
 
-<div class=cols><div class="card stack"><h3>Website record</h3>
+<div class=cols><div class="card stack"><h2>Website record</h2>
 <table class=kv><tr><td class=muted>none</td></tr></table>
-</div><div class="card stack"><h3>CRM record</h3>
+</div><div class="card stack"><h2>CRM record</h2>
 <table class=kv><tr class=""><td>chow_current_account</td><td class=mono>None</td></tr><tr class=""><td>city</td><td class=mono>Ashland</td></tr><tr class=""><td>duplicate_of_account</td><td class=mono>None</td></tr><tr class=""><td>id</td><td class=mono>ACC-2040</td></tr><tr class=""><td>lifetime_revenue</td><td class=mono>150000</td></tr><tr class=""><td>name</td><td class=mono>Bellhaven of Ashland</td></tr><tr class=""><td>note</td><td class=mono></td></tr><tr class=""><td>outstanding_ar</td><td class=mono>2000</td></tr><tr class=""><td>parent_id</td><td class=mono>ACC-1000</td></tr><tr class=""><td>phone</td><td class=mono></td></tr><tr class=""><td>state</td><td class=mono>OH</td></tr><tr class=""><td>status</td><td class=mono>Active</td></tr><tr class=""><td>street</td><td class=mono>12 Center St</td></tr><tr class=""><td>website</td><td class=mono></td></tr><tr class=""><td>zip</td><td class=mono>44805</td></tr></table>
 </div></div>
 
-<div class=card><h3>Steps that run on approve <span class=count>(1)</span></h3>
+<div class=card><h2>Steps that run on approve <span class=count>(1)</span></h2>
 <ol class=steps><li>Update account ACC-2040: status → Needs Review — [update] PATCH /accounts/ACC-2040<details><summary>JSON body</summary><pre>{
   &#34;note&#34;: &#34;Not listed on Bellhaven website during reconciliation; verify closure/sale. Parent left unchanged.&#34;,
   &#34;status&#34;: &#34;Needs Review&#34;
 }</pre></details></li></ol></div>
 
-<div class=demo-disabled><h3>Reviewer decision (disabled in this demo)</h3><div>In the live app the reviewer enters their name and an optional note, then either <b>approves</b> (the steps above run against the CRM and the result is logged) or <b>rejects</b> (a reason is required and nothing changes in the CRM).</div><div class=btns><span class=btn aria-disabled=true>Approve and apply</span><span class=btn aria-disabled=true>Approve &amp; next &rarr;</span><span class=btn aria-disabled=true>Reject</span></div></div>
-</main><script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;var g=function(i){var el=document.getElementById(i);if(el&&el.href)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script></body></html>
+<div class=demo-disabled><h2>Reviewer decision (disabled in this demo)</h2><div>In the live app the reviewer enters their name and an optional note, then either <b>approves</b> (the steps above run against the CRM and the result is logged) or <b>rejects</b> (a reason is required and nothing changes in the CRM).</div><div class=btns><span class=btn aria-disabled=true>Approve and apply</span><span class=btn aria-disabled=true>Approve &amp; next &rarr;</span><span class=btn aria-disabled=true>Reject</span></div></div>
+</main><script>document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;var g=function(i){var el=document.getElementById(i);if(el&&el.href)location.href=el.href;};if(e.key==="j")g("next");else if(e.key==="k")g("prev");});</script><script id=demo-js>(function(){
+var KT={"k-new": "New account: a location on the website that no CRM account matches at score 0.72 or higher. Approving creates one account under the Bellhaven parent.", "k-dup": "Duplicate: two or more CRM accounts match one website location. Extras are marked Inactive and linked to the survivor; nothing is deleted.", "k-chow": "Re-parent / CHOW: the account sits under the wrong parent. With revenue or open AR it is a change of ownership (new account created, old kept); otherwise it is simply moved.", "k-fix": "Field fix: the account matches (score 0.72 or higher) but the website has newer details; only the changed fields are written."},KX={"needs review": "Needs review: the best candidate scored 0.50 to 0.72, plausible but unproven. It is flagged for a human, never merged automatically.", "stale": "Stale: a CRM account under the Bellhaven parent that no website location matches. Marked Inactive only if it has no revenue or AR; the parent is never touched.", "parent conflict": "Parent conflict: more than one account looks like the Bellhaven parent. The primary is kept; the other is flagged Needs Review."},ST={"pending": "Pending: waiting for a reviewer. Nothing has changed in the CRM yet.", "applied": "Applied: approved and every step ran successfully against the CRM; the result is in the audit log.", "rejected": "Rejected: a reviewer declined it with a reason. Nothing changed in the CRM.", "failed": "Failed: approved, but a CRM call errored. Logged with the error so it can be retried.", "applying": "Applying: approved and currently running against the CRM.", "approved": "Approved: about to run against the CRM.", "superseded": "Superseded: a newer pipeline run replaced this proposal."},MT="Matcher confidence. 0.72 or higher = same community (match); 0.50 to 0.72 = plausible but unproven, routed to human review; below 0.50 = no match. Bar colours: green 85%+, amber 60-85%, red under 60%.";
+function tip(el,t){if(!t)return;el.setAttribute("data-tip",t);el.removeAttribute("title");el.tabIndex=0;el.setAttribute("aria-label",(el.textContent||"").trim()+". "+t);}
+document.querySelectorAll(".badge.kind").forEach(function(b){var t="";for(var k in KT)if(b.classList.contains(k))t=KT[k];
+ var x=(b.textContent||"").trim().toLowerCase();if(KX[x])t=KX[x];tip(b,t||b.title);});
+document.querySelectorAll(".badge[class*=st-]").forEach(function(b){var m=b.className.match(/st-(\w+)/);if(m)tip(b,ST[m[1]]);});
+document.querySelectorAll(".meter").forEach(function(m){tip(m,(m.title?m.title+". ":"")+MT);});
+var ex=document.querySelector(".demo-explain details");
+if(ex&&window.matchMedia&&window.matchMedia("(max-width:1179px)").matches)ex.removeAttribute("open");
+if(ex)document.body.classList.add("has-explain");
+if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+ var els=document.querySelectorAll("main .card, main tr.row, .demo-tour, .demo-explain, .demo-steps");
+ Array.prototype.forEach.call(els,function(el,i){el.style.animationDelay=Math.min(i,14)*45+"ms";el.classList.add("demo-in");});}
+})();</script></body></html>

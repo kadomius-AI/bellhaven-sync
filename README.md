@@ -90,7 +90,8 @@ crm_client.py          CRM API client (Bearer auth, paging, retries)
 bellhaven/scraper.py   public site scraper
 app/server.py          Flask review app
 devserver/             fake site + CRM with seed data for offline practice
-scripts/               demo_apply.py, verify_crm.py, build_demo_site.py
+scripts/               demo_apply.py, verify_crm.py, build_demo_site.py, check_site.py (site QA)
+scripts/walkthrough/   capture.py + build.py -> site/walkthrough/ (python scripts/walkthrough/capture.py && python scripts/walkthrough/build.py)
 site/                  GitHub Pages site + static demo
 deploy/crontab.txt     daily schedule (primary)
 .github/workflows/     ci.yml, pages.yml, daily.yml (manual only)
